@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% if form.instance.pk %}
+            Edit Delivery
+        {% else %}
+            Add Delivery
+        {% endif %}
+        | Intelligent EV Fleet
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07152f,
+                    #111d4d,
+                    #24155c
+                );
+
+            color:
+                white;
+
+            min-height:
+                100vh;
+
+        }
+
+
+        /* ==================================================
+           NAVBAR
+        ================================================== */
+
+        .navbar {
+
+            min-height:
+                85px;
+
+            background:
+                rgba(
+                    4,
+                    16,
+                    38,
+                    0.96
+                );
+
+            border-bottom:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            padding:
+                15px 6%;
+
+        }
+
+
+        .logo {
+
+            font-size:
+                27px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .logo span {
+
+            color:
+                #4da3ff;
+
+        }
+
+
+        .nav-links {
+
+            display:
+                flex;
+
+            gap:
+                10px;
+
+            flex-wrap:
+                wrap;
+
+        }
+
+
+        .nav-links a {
+
+            text-decoration:
+                none;
+
+            color:
+                white;
+
+            background:
+                #17294d;
+
+            padding:
+                12px 19px;
+
+            border-radius:
+                10px;
+
+            font-weight:
+                600;
+
+        }
+
+
+        .nav-links a:hover {
+
+            background:
+                #263c68;
+
+        }
+
+
+        .logout {
+
+            background:
+                #bd3045 !important;
+
+        }
+
+
+        .logout:hover {
+
+            background:
+                #d33a51 !important;
+
+        }
+
+
+        /* ==================================================
+           CONTAINER
+        ================================================== */
+
+        .container {
+
+            width:
+                90%;
+
+            max-width:
+                850px;
+
+            margin:
+                45px auto;
+
+        }
+
+
+        .back-link {
+
+            display:
+                inline-block;
+
+            color:
+                #6eb3ff;
+
+            text-decoration:
+                none;
+
+            font-weight:
+                600;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        .back-link:hover {
+
+            color:
+                white;
+
+        }
+
+
+        .title {
+
+            font-size:
+                36px;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .subtitle {
+
+            color:
+                #9db1d7;
+
+            font-size:
+                15px;
+
+            line-height:
+                1.6;
+
+            margin-bottom:
+                28px;
+
+        }
+
+
+        /* ==================================================
+           FORM CARD
+        ================================================== */
+
+        .form-card {
+
+            background:
+                rgba(
+                    18,
+                    35,
+                    69,
+                    0.92
+                );
+
+            border:
+                1px solid
+                rgba(
+                    100,
+                    160,
+                    255,
+                    0.20
+                );
+
+            border-radius:
+                18px;
+
+            padding:
+                32px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.20
+                );
+
+        }
+
+
+        .form-title {
+
+            font-size:
+                22px;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        /* ==================================================
+           DJANGO FORM
+        ================================================== */
+
+        form p {
+
+            margin-bottom:
+                20px;
+
+        }
+
+
+        label {
+
+            display:
+                block;
+
+            color:
+                #b8c8e4;
+
+            font-size:
+                14px;
+
+            font-weight:
+                600;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        input,
+        select,
+        textarea {
+
+            width:
+                100%;
+
+            padding:
+                13px 14px;
+
+            border:
+                1px solid
+                #3a4f76;
+
+            border-radius:
+                9px;
+
+            background:
+                #0b1a36;
+
+            color:
+                white;
+
+            font-size:
+                15px;
+
+            outline:
+                none;
+
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color:
+                #4da3ff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    77,
+                    163,
+                    255,
+                    0.12
+                );
+
+        }
+
+
+        textarea {
+
+            min-height:
+                110px;
+
+            resize:
+                vertical;
+
+        }
+
+
+        select option {
+
+            background:
+                #0b1a36;
+
+            color:
+                white;
+
+        }
+
+
+        .helptext {
+
+            display:
+                block;
+
+            color:
+                #7f94b9;
+
+            font-size:
+                12px;
+
+            margin-top:
+                6px;
+
+        }
+
+
+        ul.errorlist {
+
+            list-style:
+                none;
+
+            padding:
+                0;
+
+            margin:
+                0 0 8px;
+
+            color:
+                #ff8b9b;
+
+            font-size:
+                13px;
+
+        }
+
+
+        /* ==================================================
+           FORM ACTIONS
+        ================================================== */
+
+        .actions {
+
+            display:
+                flex;
+
+            gap:
+                12px;
+
+            margin-top:
+                28px;
+
+            padding-top:
+                23px;
+
+            border-top:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+        }
+
+
+        .button {
+
+            display:
+                inline-block;
+
+            padding:
+                13px 23px;
+
+            border:
+                none;
+
+            border-radius:
+                10px;
+
+            text-decoration:
+                none;
+
+            font-size:
+                15px;
+
+            font-weight:
+                700;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .save-button {
+
+            background:
+                #2563eb;
+
+            color:
+                white;
+
+        }
+
+
+        .save-button:hover {
+
+            background:
+                #3474ed;
+
+        }
+
+
+        .cancel-button {
+
+            background:
+                #293b5e;
+
+            color:
+                white;
+
+        }
+
+
+        .cancel-button:hover {
+
+            background:
+                #3a4f76;
+
+        }
+
+
+        /* ==================================================
+           INFORMATION BOX
+        ================================================== */
+
+        .info-box {
+
+            margin-bottom:
+                25px;
+
+            padding:
+                17px 19px;
+
+            border-radius:
+                12px;
+
+            background:
+                rgba(
+                    38,
+                    78,
+                    135,
+                    0.20
+                );
+
+            border:
+                1px solid
+                rgba(
+                    77,
+                    163,
+                    255,
+                    0.16
+                );
+
+            color:
+                #aebfdd;
+
+            font-size:
+                13px;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media(max-width: 650px) {
+
+            .navbar {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap:
+                    15px;
+
+            }
+
+
+            .nav-links {
+
+                width:
+                    100%;
+
+            }
+
+
+            .nav-links a {
+
+                flex:
+                    1;
+
+                text-align:
+                    center;
+
+                padding:
+                    10px;
+
+            }
+
+
+            .container {
+
+                width:
+                    92%;
+
+                margin:
+                    30px auto;
+
+            }
+
+
+            .title {
+
+                font-size:
+                    29px;
+
+            }
+
+
+            .form-card {
+
+                padding:
+                    22px;
+
+            }
+
+
+            .actions {
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .button {
+
+                width:
+                    100%;
+
+                text-align:
+                    center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
+
+<nav class="navbar">
+
+
+    <div class="logo">
+
+        ⚡ Intelligent
+        <span>EV Fleet</span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+
+        <a href="{% url 'admin_dashboard' %}">
+            Dashboard
+        </a>
+
+
+        <a href="{% url 'vehicle_list' %}">
+            Vehicles
+        </a>
+
+
+        <a href="{% url 'delivery_list' %}">
+            Deliveries
+        </a>
+
+
+        <a
+            href="{% url 'admin_logout' %}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+
+    </div>
+
+
+</nav>
+
+
+
+<!-- ==================================================
+     MAIN
+================================================== -->
+
+<main class="container">
+
+
+    <a
+        href="{% url 'delivery_list' %}"
+        class="back-link"
+    >
+
+        ← Back to Deliveries
+
+    </a>
+
+
+    <h1 class="title">
+
+        {% if form.instance.pk %}
+
+            Edit Delivery
+
+        {% else %}
+
+            Add New Delivery
+
+        {% endif %}
+
+    </h1>
+
+
+    <p class="subtitle">
+
+        {% if form.instance.pk %}
+
+            Update the delivery information
+            in the fleet management system.
+
+        {% else %}
+
+            Create a new delivery record
+            from the administration panel.
+
+        {% endif %}
+
+    </p>
+
+
+
+    <!-- ==================================================
+         INFORMATION
+    ================================================== -->
+
+    <div class="info-box">
+
+        📦 Enter the delivery information below.
+        The available fields are controlled by the
+        current Django delivery form.
+
+    </div>
+
+
+
+    <!-- ==================================================
+         FORM
+    ================================================== -->
+
+    <section class="form-card">
+
+
+        <h2 class="form-title">
+
+            📦 Delivery Information
+
+        </h2>
+
+
+        <form
+            method="POST"
+        >
+
+            {% csrf_token %}
+
+
+            {{ form.as_p }}
+
+
+            <div class="actions">
+
+
+                <button
+                    type="submit"
+                    class="button save-button"
+                >
+
+                    {% if form.instance.pk %}
+
+                        💾 Update Delivery
+
+                    {% else %}
+
+                        ➕ Add Delivery
+
+                    {% endif %}
+
+                </button>
+
+
+                <a
+                    href="{% url 'delivery_list' %}"
+                    class="button cancel-button"
+                >
+
+                    Cancel
+
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>

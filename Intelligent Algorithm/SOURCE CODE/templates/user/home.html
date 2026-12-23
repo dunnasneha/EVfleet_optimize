@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>User Portal</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071226,
+                    #111c38,
+                    #251a4c
+                );
+
+            color: white;
+
+            min-height: 100vh;
+
+        }
+
+        .container {
+
+            width: 90%;
+
+            max-width: 900px;
+
+            margin: auto;
+
+            padding: 80px 20px;
+
+            text-align: center;
+
+        }
+
+        h1 {
+
+            font-size: 50px;
+
+        }
+
+        span {
+
+            color: #60a5fa;
+
+        }
+
+        p {
+
+            color: #a5b4cc;
+
+            font-size: 20px;
+
+            line-height: 1.6;
+
+        }
+
+        .buttons {
+
+            margin-top: 40px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+        }
+
+        a {
+
+            padding: 16px 30px;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+        }
+
+        a.secondary {
+
+            background: #334155;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div style="font-size:70px;">
+        👤
+    </div>
+
+
+    <h1>
+
+        User <span>Portal</span>
+
+    </h1>
+
+
+    <p>
+
+        Request deliveries and monitor your
+        delivery status through the Intelligent
+        EV Fleet system.
+
+    </p>
+
+
+    <div class="buttons">
+
+        <a href="{% url 'user_login' %}">
+
+            🔐 Login
+
+        </a>
+
+
+        <a
+            href="{% url 'user_register' %}"
+            class="secondary"
+        >
+
+            📝 Register
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

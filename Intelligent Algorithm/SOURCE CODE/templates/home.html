@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Intelligent EV Fleet</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            background:
+                #071226;
+
+            color:
+                white;
+
+            min-height:
+                100vh;
+
+        }
+
+
+        /* ==================================================
+           NAVIGATION
+        ================================================== */
+
+        nav {
+
+            height:
+                95px;
+
+            padding:
+                0 8%;
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            background:
+                rgba(
+                    5,
+                    15,
+                    35,
+                    0.94
+                );
+
+            border-bottom:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            position:
+                relative;
+
+            z-index:
+                10;
+
+        }
+
+
+        .logo {
+
+            font-size:
+                28px;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .logo span {
+
+            color:
+                #60a5fa;
+
+        }
+
+
+        .nav-buttons {
+
+            display:
+                flex;
+
+            gap:
+                15px;
+
+        }
+
+
+        .nav-buttons a {
+
+            padding:
+                14px 28px;
+
+            border-radius:
+                10px;
+
+            text-decoration:
+                none;
+
+            color:
+                white;
+
+            font-weight:
+                bold;
+
+            background:
+                #334155;
+
+            transition:
+                0.25s;
+
+        }
+
+
+        .nav-buttons a:hover {
+
+            transform:
+                translateY(-2px);
+
+            background:
+                #475569;
+
+        }
+
+
+        .nav-buttons a:first-child {
+
+            background:
+                #2563eb;
+
+        }
+
+
+        .nav-buttons a:first-child:hover {
+
+            background:
+                #3474ed;
+
+        }
+
+
+        /* ==================================================
+           HERO BACKGROUND
+        ================================================== */
+
+        .hero {
+
+            min-height:
+                610px;
+
+            position:
+                relative;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            justify-content:
+                center;
+
+            align-items:
+                center;
+
+            text-align:
+                center;
+
+            padding:
+                80px 20px;
+
+            overflow:
+                hidden;
+
+            background-image:
+                url("https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=2000&q=90");
+
+            background-size:
+                cover;
+
+            background-position:
+                center;
+
+            background-repeat:
+                no-repeat;
+
+        }
+
+
+        /* ==================================================
+           BRIGHTER OVERLAY
+        ================================================== */
+
+        .hero::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(3, 13, 30, 0.58),
+                    rgba(8, 22, 50, 0.48),
+                    rgba(35, 20, 75, 0.55)
+                );
+
+            z-index:
+                1;
+
+        }
+
+
+        /* ==================================================
+           HERO CONTENT
+        ================================================== */
+
+        .hero-content {
+
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            max-width:
+                1050px;
+
+        }
+
+
+        .icon {
+
+            font-size:
+                72px;
+
+            margin-bottom:
+                5px;
+
+            filter:
+                drop-shadow(
+                    0 0 18px
+                    rgba(
+                        96,
+                        165,
+                        250,
+                        0.75
+                    )
+                );
+
+        }
+
+
+        h1 {
+
+            font-size:
+                64px;
+
+            margin:
+                15px 0 20px;
+
+            line-height:
+                1.1;
+
+            text-shadow:
+                0 4px 20px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.65
+                );
+
+        }
+
+
+        h1 span {
+
+            color:
+                #60a5fa;
+
+        }
+
+
+        .subtitle {
+
+            max-width:
+                950px;
+
+            margin:
+                auto;
+
+            font-size:
+                21px;
+
+            line-height:
+                1.7;
+
+            color:
+                #f0f5ff;
+
+            text-shadow:
+                0 2px 8px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.7
+                );
+
+        }
+
+
+        /* ==================================================
+           HERO BUTTONS
+        ================================================== */
+
+        .buttons {
+
+            margin-top:
+                40px;
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            gap:
+                18px;
+
+            flex-wrap:
+                wrap;
+
+        }
+
+
+        .buttons a {
+
+            padding:
+                17px 32px;
+
+            border-radius:
+                12px;
+
+            text-decoration:
+                none;
+
+            color:
+                white;
+
+            font-size:
+                18px;
+
+            font-weight:
+                bold;
+
+            background:
+                #2563eb;
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.15
+                );
+
+            transition:
+                0.25s;
+
+            box-shadow:
+                0 8px 25px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.30
+                );
+
+        }
+
+
+        .buttons a:hover {
+
+            transform:
+                translateY(-3px);
+
+            background:
+                #3474ed;
+
+            box-shadow:
+                0 12px 30px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.40
+                );
+
+        }
+
+
+        .buttons a.secondary {
+
+            background:
+                rgba(
+                    15,
+                    30,
+                    57,
+                    0.82
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.25
+                );
+
+        }
+
+
+        .buttons a.secondary:hover {
+
+            background:
+                rgba(
+                    38,
+                    58,
+                    95,
+                    0.95
+                );
+
+        }
+
+
+        /* ==================================================
+           FEATURES SECTION
+        ================================================== */
+
+        .features-section {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071226,
+                    #111c38,
+                    #19143b
+                );
+
+            padding:
+                55px 0 70px;
+
+        }
+
+
+        .features {
+
+            width:
+                90%;
+
+            max-width:
+                1100px;
+
+            margin:
+                0 auto;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap:
+                25px;
+
+        }
+
+
+        .feature {
+
+            padding:
+                35px 25px;
+
+            text-align:
+                center;
+
+            background:
+                rgba(
+                    23,
+                    35,
+                    58,
+                    0.82
+                );
+
+            border:
+                1px solid
+                rgba(
+                    96,
+                    165,
+                    250,
+                    0.16
+                );
+
+            border-radius:
+                15px;
+
+            transition:
+                0.25s;
+
+        }
+
+
+        .feature:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                rgba(
+                    96,
+                    165,
+                    250,
+                    0.38
+                );
+
+            background:
+                rgba(
+                    28,
+                    44,
+                    72,
+                    0.95
+                );
+
+        }
+
+
+        .feature-icon {
+
+            font-size:
+                45px;
+
+        }
+
+
+        .feature h2 {
+
+            margin-top:
+                20px;
+
+            margin-bottom:
+                12px;
+
+        }
+
+
+        .feature p {
+
+            color:
+                #9fb0c9;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media(max-width: 800px) {
+
+
+            nav {
+
+                height:
+                    auto;
+
+                min-height:
+                    90px;
+
+                padding:
+                    18px 5%;
+
+                gap:
+                    15px;
+
+            }
+
+
+            .logo {
+
+                font-size:
+                    21px;
+
+            }
+
+
+            .nav-buttons {
+
+                gap:
+                    7px;
+
+            }
+
+
+            .nav-buttons a {
+
+                padding:
+                    10px 15px;
+
+                font-size:
+                    14px;
+
+            }
+
+
+            .hero {
+
+                min-height:
+                    570px;
+
+                padding:
+                    65px 20px;
+
+            }
+
+
+            .icon {
+
+                font-size:
+                    58px;
+
+            }
+
+
+            h1 {
+
+                font-size:
+                    42px;
+
+            }
+
+
+            .subtitle {
+
+                font-size:
+                    17px;
+
+            }
+
+
+            .buttons {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    center;
+
+            }
+
+
+            .buttons a {
+
+                width:
+                    250px;
+
+            }
+
+
+            .features {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media(max-width: 500px) {
+
+
+            nav {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    center;
+
+            }
+
+
+            .nav-buttons {
+
+                width:
+                    100%;
+
+                justify-content:
+                    center;
+
+            }
+
+
+            .nav-buttons a {
+
+                flex:
+                    1;
+
+                text-align:
+                    center;
+
+            }
+
+
+            .hero {
+
+                min-height:
+                    540px;
+
+            }
+
+
+            h1 {
+
+                font-size:
+                    34px;
+
+            }
+
+
+            .subtitle {
+
+                font-size:
+                    16px;
+
+            }
+
+
+            .feature {
+
+                padding:
+                    30px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
+
+<nav>
+
+
+    <div class="logo">
+
+        ⚡ Intelligent
+        <span>EV Fleet</span>
+
+    </div>
+
+
+    <div class="nav-buttons">
+
+
+        <a href="{% url 'admin_login' %}">
+
+            Admin
+
+        </a>
+
+
+        <a href="{% url 'user_home' %}">
+
+            User
+
+        </a>
+
+
+    </div>
+
+
+</nav>
+
+
+
+<!-- ==================================================
+     HERO SECTION
+================================================== -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <div class="icon">
+
+            ⚡
+
+        </div>
+
+
+        <h1>
+
+            Intelligent
+            <span>EV Fleet</span>
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Smart electric vehicle fleet management
+            with automated delivery planning, vehicle
+            management and intelligent optimization.
+
+        </p>
+
+
+        <div class="buttons">
+
+
+            <a href="{% url 'admin_login' %}">
+
+                🔐 Admin Login
+
+            </a>
+
+
+            <a
+                href="{% url 'user_home' %}"
+                class="secondary"
+            >
+
+                👤 User Portal
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     FEATURES
+================================================== -->
+
+<section class="features-section">
+
+
+    <div class="features">
+
+
+        <div class="feature">
+
+
+            <div class="feature-icon">
+
+                🚗
+
+            </div>
+
+
+            <h2>
+
+                Fleet Management
+
+            </h2>
+
+
+            <p>
+
+                Manage electric vehicles and fleet
+                information from the admin panel.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="feature">
+
+
+            <div class="feature-icon">
+
+                📦
+
+            </div>
+
+
+            <h2>
+
+                Delivery Management
+
+            </h2>
+
+
+            <p>
+
+                Users can submit delivery requests
+                easily through the user portal.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="feature">
+
+
+            <div class="feature-icon">
+
+                🤖
+
+            </div>
+
+
+            <h2>
+
+                Smart Optimization
+
+            </h2>
+
+
+            <p>
+
+                Automatically select suitable vehicles
+                and optimize delivery operations.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+</body>
+
+</html>

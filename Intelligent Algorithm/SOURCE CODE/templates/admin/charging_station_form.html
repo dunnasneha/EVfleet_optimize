@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }} | Intelligent EV Fleet</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07152f,
+                    #151c45,
+                    #211b55
+                );
+
+            color: white;
+
+            min-height: 100vh;
+        }
+
+
+        /* ==================================================
+           NAVBAR
+        ================================================== */
+
+        .navbar {
+
+            background: #071329;
+
+            padding: 20px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            border-bottom:
+                1px solid #263556;
+        }
+
+
+        .brand {
+
+            font-size: 26px;
+
+            font-weight: bold;
+        }
+
+
+        .brand span {
+
+            color: #4da3ff;
+        }
+
+
+        .nav-buttons {
+
+            display: flex;
+
+            gap: 12px;
+        }
+
+
+        .nav-buttons a {
+
+            text-decoration: none;
+
+            color: white;
+
+            background: #1b2a47;
+
+            padding: 11px 18px;
+
+            border-radius: 9px;
+        }
+
+
+        .nav-buttons a:hover {
+
+            background: #294064;
+        }
+
+
+        .logout {
+
+            background: #a52a3d !important;
+        }
+
+
+        /* ==================================================
+           CONTAINER
+        ================================================== */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 850px;
+
+            margin: 45px auto;
+        }
+
+
+        /* ==================================================
+           HEADER
+        ================================================== */
+
+        .page-header {
+
+            margin-bottom: 25px;
+        }
+
+
+        .page-header h1 {
+
+            margin: 0;
+
+            font-size: 34px;
+        }
+
+
+        .page-header p {
+
+            color: #9db1d0;
+
+            margin-top: 8px;
+
+            font-size: 16px;
+
+            line-height: 1.5;
+        }
+
+
+        /* ==================================================
+           FORM CARD
+        ================================================== */
+
+        .form-card {
+
+            background: #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 16px;
+
+            padding: 35px;
+        }
+
+
+        /* ==================================================
+           FORM GROUP
+        ================================================== */
+
+        .form-group {
+
+            margin-bottom: 22px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #dce7f8;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+
+        .form-group input,
+        .form-group select {
+
+            width: 100%;
+
+            padding: 13px 15px;
+
+            background: #172641;
+
+            border:
+                1px solid #35496d;
+
+            border-radius: 8px;
+
+            color: white;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus {
+
+            border-color: #4d8fff;
+
+            box-shadow:
+                0 0 0 2px
+                rgba(77, 143, 255, 0.15);
+        }
+
+
+        .form-help {
+
+            display: block;
+
+            margin-top: 6px;
+
+            color: #7f94b5;
+
+            font-size: 12px;
+        }
+
+
+        /* ==================================================
+           TWO COLUMN LAYOUT
+        ================================================== */
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        /* ==================================================
+           ERRORS
+        ================================================== */
+
+        .error-box {
+
+            background: #4a2024;
+
+            border:
+                1px solid #7b3540;
+
+            color: #ffb1b1;
+
+            padding: 14px 16px;
+
+            border-radius: 9px;
+
+            margin-bottom: 22px;
+
+            line-height: 1.5;
+        }
+
+
+        .field-error {
+
+            color: #ff8585;
+
+            font-size: 12px;
+
+            margin-top: 6px;
+
+            display: block;
+        }
+
+
+        /* ==================================================
+           BUTTONS
+        ================================================== */
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-top: 30px;
+
+            padding-top: 25px;
+
+            border-top:
+                1px solid #293b5d;
+        }
+
+
+        .btn {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            border: none;
+
+            padding: 13px 22px;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+
+            font-size: 15px;
+
+            cursor: pointer;
+        }
+
+
+        .cancel-btn {
+
+            background: #293852;
+
+            color: white;
+        }
+
+
+        .cancel-btn:hover {
+
+            background: #364866;
+        }
+
+
+        .save-btn {
+
+            background: #2868e8;
+
+            color: white;
+        }
+
+
+        .save-btn:hover {
+
+            background: #3979f5;
+        }
+
+
+        /* ==================================================
+           INFORMATION BOX
+        ================================================== */
+
+        .info-box {
+
+            background: #14223d;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 10px;
+
+            padding: 18px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .info-box h3 {
+
+            margin-top: 0;
+
+            font-size: 17px;
+        }
+
+
+        .info-box p {
+
+            margin-bottom: 0;
+
+            color: #9db1d0;
+
+            line-height: 1.5;
+
+            font-size: 14px;
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .container {
+
+                width: 94%;
+
+                margin-top: 25px;
+            }
+
+
+            .form-card {
+
+                padding: 22px;
+            }
+
+
+            .form-row {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .buttons {
+
+                flex-direction: column;
+            }
+
+
+            .btn {
+
+                width: 100%;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     NAVBAR
+======================================================= -->
+
+<div class="navbar">
+
+
+    <div class="brand">
+
+        ⚡ Intelligent EV
+        <span>Fleet</span>
+
+    </div>
+
+
+    <div class="nav-buttons">
+
+
+        <a href="{% url 'admin_dashboard' %}">
+            Dashboard
+        </a>
+
+
+        <a
+            href="{% url 'admin_logout' %}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ======================================================
+     MAIN
+======================================================= -->
+
+<div class="container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h1>
+            ⚡ {{ title }}
+        </h1>
+
+        <p>
+            Add or update charging station information
+            for the Intelligent EV Fleet.
+        </p>
+
+    </div>
+
+
+    <!-- ==================================================
+         INFORMATION
+    =================================================== -->
+
+    <div class="info-box">
+
+        <h3>
+            🔌 Charging Station Information
+        </h3>
+
+        <p>
+            Enter the station location, charging capacity
+            and current availability status. This information
+            can be used later for intelligent EV charging
+            optimization.
+        </p>
+
+    </div>
+
+
+    <!-- ==================================================
+         FORM
+    =================================================== -->
+
+    <div class="form-card">
+
+
+        {% if form.non_field_errors %}
+
+        <div class="error-box">
+
+            {{ form.non_field_errors }}
+
+        </div>
+
+        {% endif %}
+
+
+        <form
+            method="POST"
+            novalidate
+        >
+
+            {% csrf_token %}
+
+
+            <!-- ==========================================
+                 STATION ID
+            =========================================== -->
+
+            <div class="form-group">
+
+                <label for="{{ form.station_id.id_for_label }}">
+                    Station ID
+                </label>
+
+                {{ form.station_id }}
+
+                {% if form.station_id.errors %}
+
+                    {% for error in form.station_id.errors %}
+
+                        <span class="field-error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <span class="form-help">
+                        Example: CS-001
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ==========================================
+                 STATION NAME
+            =========================================== -->
+
+            <div class="form-group">
+
+                <label for="{{ form.station_name.id_for_label }}">
+                    Station Name
+                </label>
+
+                {{ form.station_name }}
+
+                {% if form.station_name.errors %}
+
+                    {% for error in form.station_name.errors %}
+
+                        <span class="field-error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <span class="form-help">
+                        Enter a recognizable name for the charging station.
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ==========================================
+                 LOCATION
+            =========================================== -->
+
+            <div class="form-group">
+
+                <label for="{{ form.location.id_for_label }}">
+                    Location
+                </label>
+
+                {{ form.location }}
+
+                {% if form.location.errors %}
+
+                    {% for error in form.location.errors %}
+
+                        <span class="field-error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <span class="form-help">
+                        Example: Champapet, Hyderabad
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ==========================================
+                 LATITUDE / LONGITUDE
+            =========================================== -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="{{ form.latitude.id_for_label }}">
+                        Latitude
+                    </label>
+
+                    {{ form.latitude }}
+
+                    {% if form.latitude.errors %}
+
+                        {% for error in form.latitude.errors %}
+
+                            <span class="field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="form-help">
+                            Example: 17.3260
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="{{ form.longitude.id_for_label }}">
+                        Longitude
+                    </label>
+
+                    {{ form.longitude }}
+
+                    {% if form.longitude.errors %}
+
+                        {% for error in form.longitude.errors %}
+
+                            <span class="field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="form-help">
+                            Example: 78.5520
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 CHARGERS / RATE
+            =========================================== -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="{{ form.number_of_chargers.id_for_label }}">
+                        Number of Chargers
+                    </label>
+
+                    {{ form.number_of_chargers }}
+
+                    {% if form.number_of_chargers.errors %}
+
+                        {% for error in form.number_of_chargers.errors %}
+
+                            <span class="field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="form-help">
+                            Number of charging points at this station.
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="{{ form.charging_rate.id_for_label }}">
+                        Charging Rate
+                    </label>
+
+                    {{ form.charging_rate }}
+
+                    {% if form.charging_rate.errors %}
+
+                        {% for error in form.charging_rate.errors %}
+
+                            <span class="field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="form-help">
+                            Example: 60
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 STATUS
+            =========================================== -->
+
+            <div class="form-group">
+
+                <label for="{{ form.status.id_for_label }}">
+                    Station Status
+                </label>
+
+                {{ form.status }}
+
+                {% if form.status.errors %}
+
+                    {% for error in form.status.errors %}
+
+                        <span class="field-error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ==========================================
+                 BUTTONS
+            =========================================== -->
+
+            <div class="buttons">
+
+
+                <a
+                    href="{% url 'charging_station_list' %}"
+                    class="btn cancel-btn"
+                >
+                    ← Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn save-btn"
+                >
+                    💾 Save Station
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

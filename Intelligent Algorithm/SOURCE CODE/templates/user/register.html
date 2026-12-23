@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Registration | Intelligent EV Fleet</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071226,
+                    #111c38,
+                    #251a4c
+                );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 480px;
+
+        }
+
+        .card {
+
+            background: #162137;
+
+            border: 1px solid #2d3c59;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.35);
+
+        }
+
+        .logo {
+
+            text-align: center;
+
+            font-size: 55px;
+
+            margin-bottom: 10px;
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            margin: 0;
+
+            font-size: 32px;
+
+        }
+
+        h1 span {
+
+            color: #60a5fa;
+
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            margin-top: 10px;
+
+            margin-bottom: 30px;
+
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #cbd5e1;
+
+            font-weight: bold;
+
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-bottom: 20px;
+
+            border-radius: 10px;
+
+            border: 1px solid #3b4b68;
+
+            background: #0f1a30;
+
+            color: white;
+
+            font-size: 16px;
+
+            outline: none;
+
+        }
+
+        input:focus {
+
+            border-color: #60a5fa;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+        button:hover {
+
+            background: #1d4ed8;
+
+        }
+
+        .message {
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            text-align: center;
+
+            background: #3b1d2a;
+
+            border: 1px solid #7f1d1d;
+
+            color: #fecaca;
+
+        }
+
+        .login {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #94a3b8;
+
+        }
+
+        .login a {
+
+            color: #60a5fa;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+        }
+
+        .login a:hover {
+
+            text-decoration: underline;
+
+        }
+
+        .back {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+        }
+
+        .back a {
+
+            color: #94a3b8;
+
+            text-decoration: none;
+
+        }
+
+        .back a:hover {
+
+            color: white;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+
+        <div class="logo">
+
+            📝
+
+        </div>
+
+
+        <h1>
+
+            Create <span>Account</span>
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Register to request and manage deliveries.
+
+        </p>
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <label>
+
+                Username
+
+            </label>
+
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Choose a username"
+                required
+            >
+
+
+            <label>
+
+                Email
+
+            </label>
+
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label>
+
+                Password
+
+            </label>
+
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                required
+            >
+
+
+            <label>
+
+                Confirm Password
+
+            </label>
+
+
+            <input
+                type="password"
+                name="confirm_password"
+                placeholder="Confirm your password"
+                required
+            >
+
+
+            <button type="submit">
+
+                📝 Create Account
+
+            </button>
+
+
+        </form>
+
+
+        <div class="login">
+
+            Already have an account?
+
+            <a href="{% url 'user_login' %}">
+
+                Login
+
+            </a>
+
+        </div>
+
+
+        <div class="back">
+
+            <a href="{% url 'user_home' %}">
+
+                ← Back to User Portal
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

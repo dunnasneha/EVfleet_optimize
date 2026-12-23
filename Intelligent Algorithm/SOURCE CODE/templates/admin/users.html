@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Users | Intelligent EV Fleet</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071329,
+                    #111b43,
+                    #21184d
+                );
+
+            color: white;
+
+            min-height: 100vh;
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+
+            height: 95px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding:
+                0 70px;
+
+            background: #071329;
+
+            border-bottom:
+                1px solid #263657;
+        }
+
+
+        .logo {
+
+            font-size: 30px;
+
+            font-weight: bold;
+        }
+
+
+        .logo span {
+
+            color: #4f9cff;
+        }
+
+
+        .header-buttons {
+
+            display: flex;
+
+            gap: 15px;
+        }
+
+
+        .header-buttons a {
+
+            text-decoration: none;
+
+            color: white;
+
+            background: #1c2b49;
+
+            padding:
+                14px 24px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+        }
+
+
+        .header-buttons a:hover {
+
+            background: #294064;
+        }
+
+
+        .logout {
+
+            background: #b52d48 !important;
+        }
+
+
+        /* ==============================
+           MAIN
+        ============================== */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1450px;
+
+            margin:
+                50px auto;
+        }
+
+
+        .top-section {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 35px;
+        }
+
+
+        .title {
+
+            font-size: 46px;
+
+            margin:
+                0 0 10px;
+        }
+
+
+        .subtitle {
+
+            color: #9db9e6;
+
+            font-size: 19px;
+        }
+
+
+        .back-button {
+
+            background: #2868df;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding:
+                16px 25px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+        }
+
+
+        .back-button:hover {
+
+            background: #3b7bf0;
+        }
+
+
+        /* ==============================
+           STAT CARD
+        ============================== */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .stat-card {
+
+            background: #162540;
+
+            border:
+                1px solid #2a4168;
+
+            border-radius: 18px;
+
+            padding: 28px;
+        }
+
+
+        .stat-card h3 {
+
+            margin: 0;
+
+            color: #9db9e6;
+
+            font-size: 17px;
+        }
+
+
+        .stat-card p {
+
+            margin:
+                12px 0 0;
+
+            font-size: 38px;
+
+            font-weight: bold;
+
+            color: #55a2ff;
+        }
+
+
+        /* ==============================
+           TABLE CARD
+        ============================== */
+
+        .table-card {
+
+            background: #101e37;
+
+            border:
+                1px solid #2a4168;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+        }
+
+
+        .table-header {
+
+            padding:
+                30px;
+
+            border-bottom:
+                1px solid #293c5d;
+        }
+
+
+        .table-header h2 {
+
+            margin:
+                0 0 8px;
+
+            font-size: 28px;
+        }
+
+
+        .table-header p {
+
+            margin: 0;
+
+            color: #91acd6;
+        }
+
+
+        /* ==============================
+           SEARCH
+        ============================== */
+
+        .search-box {
+
+            margin-top: 22px;
+
+            position: relative;
+
+            max-width: 650px;
+        }
+
+
+        .search-icon {
+
+            position: absolute;
+
+            left: 17px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            font-size: 18px;
+
+            pointer-events: none;
+        }
+
+
+        .search-input {
+
+            width: 100%;
+
+            padding:
+                15px
+                18px
+                15px
+                48px;
+
+            background: #0c1830;
+
+            border:
+                1px solid #31486e;
+
+            border-radius: 10px;
+
+            color: white;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        .search-input::placeholder {
+
+            color: #7184a5;
+        }
+
+
+        .search-input:focus {
+
+            border-color: #4f9cff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(79, 156, 255, 0.12);
+        }
+
+
+        .search-result {
+
+            margin-top: 10px;
+
+            color: #8fa9d3;
+
+            font-size: 14px;
+        }
+
+
+        /* ==============================
+           TABLE
+        ============================== */
+
+        .table-wrapper {
+
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 1050px;
+        }
+
+
+        th {
+
+            text-align: left;
+
+            padding:
+                18px;
+
+            background: #0c1830;
+
+            color: #9db9e6;
+
+            font-size: 14px;
+
+            text-transform: uppercase;
+        }
+
+
+        td {
+
+            padding:
+                20px 18px;
+
+            border-top:
+                1px solid #243756;
+
+            font-size: 16px;
+        }
+
+
+        tr:hover {
+
+            background: #162540;
+        }
+
+
+        .username {
+
+            color: #55a2ff;
+
+            font-weight: bold;
+        }
+
+
+        .email {
+
+            color: #dce7fa;
+        }
+
+
+        .date {
+
+            color: #a9bddc;
+        }
+
+
+        .request-count {
+
+            display: inline-block;
+
+            background: #293d70;
+
+            color: #a8c9ff;
+
+            padding:
+                7px 13px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+        }
+
+
+        .status {
+
+            display: inline-block;
+
+            background: #124e36;
+
+            color: #52e29a;
+
+            padding:
+                7px 14px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+            font-size: 13px;
+        }
+
+
+        /* ==============================
+           ACTIVITY BUTTON
+        ============================== */
+
+        .activity-button {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2868df,
+                    #6849d8
+                );
+
+            padding:
+                9px 15px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            transition:
+                transform 0.2s,
+                background 0.2s;
+        }
+
+
+        .activity-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #397bf0,
+                    #795bea
+                );
+        }
+
+
+        .no-activity {
+
+            color: #7f8da8;
+
+            font-size: 13px;
+
+            font-style: italic;
+        }
+
+
+        /* ==============================
+           NO SEARCH RESULTS
+        ============================== */
+
+        .no-results {
+
+            display: none;
+
+            text-align: center;
+
+            padding: 55px;
+
+            color: #9db0d0;
+
+            font-size: 17px;
+        }
+
+
+        .empty {
+
+            text-align: center;
+
+            padding: 60px;
+
+            color: #9db0d0;
+
+            font-size: 18px;
+        }
+
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 900px) {
+
+            header {
+
+                padding:
+                    0 25px;
+            }
+
+
+            .container {
+
+                width: 94%;
+            }
+
+
+            .top-section {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 20px;
+            }
+
+
+            .title {
+
+                font-size: 36px;
+            }
+
+
+            .stats {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+
+        ⚡ Intelligent EV
+        <span>Fleet</span>
+
+    </div>
+
+
+    <div class="header-buttons">
+
+        <a href="{% url 'admin_dashboard' %}">
+            Dashboard
+        </a>
+
+
+        <a
+            href="{% url 'admin_logout' %}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- ==============================
+         PAGE HEADER
+    ============================== -->
+
+    <div class="top-section">
+
+        <div>
+
+            <h1 class="title">
+                👥 Registered Users
+            </h1>
+
+            <div class="subtitle">
+                View users registered in the Intelligent EV Fleet system.
+            </div>
+
+        </div>
+
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="back-button"
+        >
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- ==============================
+         STATISTICS
+    ============================== -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <h3>
+                Total Users
+            </h3>
+
+            <p>
+                {{ total_users }}
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Users With Requests
+            </h3>
+
+            <p>
+                {{ users_with_requests }}
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Total User Requests
+            </h3>
+
+            <p>
+                {{ total_requests }}
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==============================
+         USER TABLE
+    ============================== -->
+
+    <div class="table-card">
+
+
+        <div class="table-header">
+
+            <h2>
+                User Accounts
+            </h2>
+
+
+            <p>
+                Registered users and their delivery activity.
+            </p>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+
+                <input
+                    type="text"
+                    id="userSearch"
+                    class="search-input"
+                    placeholder="Search by username or email..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div
+                id="searchResult"
+                class="search-result"
+            >
+
+                Showing all registered users.
+
+            </div>
+
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+
+            {% if users %}
+
+
+            <table id="usersTable">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Username
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Date Joined
+                        </th>
+
+                        <th>
+                            Delivery Requests
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Activity
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for user in users %}
+
+
+                    <tr class="user-row">
+
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+
+                        <td class="username">
+
+                            {{ user.username }}
+
+                        </td>
+
+
+                        <td class="email">
+
+                            {{ user.email|default:"Not provided" }}
+
+                        </td>
+
+
+                        <td class="date">
+
+                            {{ user.date_joined|date:"d M Y" }}
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="request-count">
+
+                                {{ user.request_count }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="status">
+
+                                Active
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+
+                            {% if user.request_count > 0 %}
+
+
+                                <a
+                                    href="{% url 'user_detail' user.id %}"
+                                    class="activity-button"
+                                >
+
+                                    👁 View Activity
+
+                                </a>
+
+
+                            {% else %}
+
+
+                                <span class="no-activity">
+
+                                    No requests
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+            <div
+                id="noResults"
+                class="no-results"
+            >
+
+                🔍 No users found matching your search.
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="empty">
+
+                No registered users found.
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<!-- ==============================
+     SEARCH SCRIPT
+============================== -->
+
+<script>
+
+    const searchInput =
+        document.getElementById("userSearch");
+
+    const userRows =
+        document.querySelectorAll(".user-row");
+
+    const noResults =
+        document.getElementById("noResults");
+
+    const searchResult =
+        document.getElementById("searchResult");
+
+
+    if (searchInput) {
+
+        searchInput.addEventListener(
+            "input",
+            function () {
+
+                const searchValue =
+                    this.value
+                        .toLowerCase()
+                        .trim();
+
+
+                let visibleCount = 0;
+
+
+                userRows.forEach(
+                    function (row) {
+
+                        const username =
+                            row
+                                .querySelector(".username")
+                                .textContent
+                                .toLowerCase();
+
+
+                        const email =
+                            row
+                                .querySelector(".email")
+                                .textContent
+                                .toLowerCase();
+
+
+                        const matches =
+                            username.includes(searchValue)
+                            ||
+                            email.includes(searchValue);
+
+
+                        if (matches) {
+
+                            row.style.display = "";
+
+                            visibleCount++;
+
+                        } else {
+
+                            row.style.display = "none";
+
+                        }
+
+                    }
+                );
+
+
+                if (searchValue === "") {
+
+                    searchResult.textContent =
+                        "Showing all registered users.";
+
+                } else {
+
+                    searchResult.textContent =
+                        "Showing "
+                        +
+                        visibleCount
+                        +
+                        " matching user"
+                        +
+                        (
+                            visibleCount === 1
+                                ? ""
+                                : "s"
+                        )
+                        +
+                        ".";
+
+                }
+
+
+                if (visibleCount === 0) {
+
+                    noResults.style.display =
+                        "block";
+
+                } else {
+
+                    noResults.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

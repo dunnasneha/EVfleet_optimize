@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Request Delivery | Intelligent EV Fleet
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07152f,
+                    #151c45,
+                    #211b55
+                );
+
+            min-height: 100vh;
+
+            color: white;
+        }
+
+
+        /* ==================================================
+           NAVBAR
+        ================================================== */
+
+        .navbar {
+
+            background: #071329;
+
+            padding: 20px 6%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            border-bottom:
+                1px solid #263556;
+        }
+
+
+        .logo {
+
+            font-size: 25px;
+
+            font-weight: bold;
+        }
+
+
+        .logo span {
+
+            color: #4da3ff;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 12px;
+        }
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: white;
+
+            background: #1b2a47;
+
+            padding: 10px 17px;
+
+            border-radius: 8px;
+        }
+
+
+        .nav-links a:hover {
+
+            background: #2a4065;
+        }
+
+
+        .logout {
+
+            background: #9e2c40 !important;
+        }
+
+
+        /* ==================================================
+           PAGE
+        ================================================== */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 850px;
+
+            margin: 45px auto;
+        }
+
+
+        .heading {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .heading h1 {
+
+            font-size: 34px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .heading p {
+
+            color: #9db1d0;
+
+            font-size: 16px;
+        }
+
+
+        /* ==================================================
+           CARD
+        ================================================== */
+
+        .card {
+
+            background: #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* ==================================================
+           INFO BOX
+        ================================================== */
+
+        .info-box {
+
+            background: #142642;
+
+            border-left:
+                4px solid #4da3ff;
+
+            padding: 17px;
+
+            border-radius: 9px;
+
+            margin-bottom: 28px;
+
+            color: #b7c7df;
+
+            line-height: 1.6;
+        }
+
+
+        .info-box strong {
+
+            color: white;
+        }
+
+
+        /* ==================================================
+           FORM
+        ================================================== */
+
+        .form-group {
+
+            margin-bottom: 22px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 9px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+        }
+
+
+        .form-control {
+
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border:
+                1px solid #34496d;
+
+            border-radius: 9px;
+
+            background: #172641;
+
+            color: white;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        .form-control:focus {
+
+            border-color: #4da3ff;
+
+            box-shadow:
+                0 0 0 2px
+                rgba(77, 163, 255, 0.15);
+        }
+
+
+        .form-control::placeholder {
+
+            color: #7185a5;
+        }
+
+
+        .help-text {
+
+            color: #7f94b5;
+
+            font-size: 13px;
+
+            margin-top: 7px;
+        }
+
+
+        .error {
+
+            color: #ff7070;
+
+            font-size: 13px;
+
+            margin-top: 6px;
+        }
+
+
+        /* ==================================================
+           AI INFORMATION
+        ================================================== */
+
+        .ai-box {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #182b4c,
+                    #20264e
+                );
+
+            border:
+                1px solid #3b4f76;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            margin-top: 25px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .ai-title {
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+        }
+
+
+        .ai-text {
+
+            color: #aebed8;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+
+        .ai-points {
+
+            margin-top: 12px;
+
+            padding-left: 20px;
+
+            color: #b9c9df;
+
+            line-height: 1.8;
+        }
+
+
+        /* ==================================================
+           BUTTONS
+        ================================================== */
+
+        .buttons {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+
+        .submit-btn {
+
+            flex: 1;
+
+            border: none;
+
+            background: #2868e8;
+
+            color: white;
+
+            padding: 14px;
+
+            border-radius: 9px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .submit-btn:hover {
+
+            background: #3979f5;
+        }
+
+
+        .cancel-btn {
+
+            text-decoration: none;
+
+            text-align: center;
+
+            background: #263752;
+
+            color: white;
+
+            padding: 14px 25px;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+        }
+
+
+        .cancel-btn:hover {
+
+            background: #344968;
+        }
+
+
+        /* ==================================================
+           DJANGO MESSAGES
+        ================================================== */
+
+        .messages {
+
+            margin-bottom: 20px;
+        }
+
+
+        .message {
+
+            padding: 13px 16px;
+
+            border-radius: 8px;
+
+            margin-bottom: 10px;
+
+            background: #173d2c;
+
+            color: #72e6a1;
+
+            border:
+                1px solid #286847;
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .container {
+
+                width: 94%;
+
+                margin-top: 25px;
+            }
+
+
+            .card {
+
+                padding: 22px;
+            }
+
+
+            .heading h1 {
+
+                font-size: 28px;
+            }
+
+
+            .buttons {
+
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     NAVBAR
+======================================================= -->
+
+<div class="navbar">
+
+
+    <div class="logo">
+
+        ⚡ Intelligent EV
+        <span>Fleet</span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+
+        <a href="{% url 'user_dashboard' %}">
+            Dashboard
+        </a>
+
+
+        <a href="{% url 'my_deliveries' %}">
+            My Deliveries
+        </a>
+
+
+        <a
+            href="{% url 'user_logout' %}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ======================================================
+     MAIN
+======================================================= -->
+
+<div class="container">
+
+
+    <div class="heading">
+
+        <h1>
+            📦 Request a Delivery
+        </h1>
+
+
+        <p>
+            Enter your delivery details and let the
+            intelligent system select the best EV for you.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+
+        <!-- ==================================================
+             MESSAGES
+        =================================================== -->
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ==================================================
+             INFORMATION
+        =================================================== -->
+
+        <div class="info-box">
+
+            <strong>
+                🚚 Simple Delivery Process
+            </strong>
+
+            <br>
+
+            Enter your pickup location, delivery location
+            and package weight. The system will automatically
+            evaluate the available EV fleet and select a
+            suitable vehicle.
+
+        </div>
+
+
+        <!-- ==================================================
+             FORM
+        =================================================== -->
+
+        <form
+            method="POST"
+            action="{% url 'request_delivery' %}"
+        >
+
+             {% csrf_token %}
+
+
+            <!-- PICKUP -->
+
+            <div class="form-group">
+
+                <label
+                    for="{{ form.pickup_location.id_for_label }}"
+                >
+                    📍 Pickup Location
+                </label>
+
+
+                {{ form.pickup_location }}
+
+
+                {% if form.pickup_location.errors %}
+
+                    <div class="error">
+
+                        {{ form.pickup_location.errors }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="help-text">
+
+                    Enter the location where the package
+                    will be collected.
+
+                </div>
+
+            </div>
+
+
+            <!-- DELIVERY -->
+
+            <div class="form-group">
+
+                <label
+                    for="{{ form.delivery_location.id_for_label }}"
+                >
+                    📍 Delivery Location
+                </label>
+
+
+                {{ form.delivery_location }}
+
+
+                {% if form.delivery_location.errors %}
+
+                    <div class="error">
+
+                        {{ form.delivery_location.errors }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="help-text">
+
+                    Enter the destination location.
+
+                </div>
+
+            </div>
+
+
+            <!-- PACKAGE -->
+
+            <div class="form-group">
+
+                <label
+                    for="{{ form.package_weight.id_for_label }}"
+                >
+                    📦 Package Weight (kg)
+                </label>
+
+
+                {{ form.package_weight }}
+
+
+                {% if form.package_weight.errors %}
+
+                    <div class="error">
+
+                        {{ form.package_weight.errors }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="help-text">
+
+                    Enter the approximate weight of your package.
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 AI INFORMATION
+            =================================================== -->
+
+            <div class="ai-box">
+
+
+                <div class="ai-title">
+
+                    🤖 Automatic EV Optimization
+
+                </div>
+
+
+                <div class="ai-text">
+
+                    You do not need to select a vehicle manually.
+                    After submitting the request, the system
+                    automatically evaluates the available vehicles.
+
+                </div>
+
+
+                <ul class="ai-points">
+
+                    <li>
+                        Vehicle load capacity
+                    </li>
+
+                    <li>
+                        Current battery level
+                    </li>
+
+                    <li>
+                        Driving range
+                    </li>
+
+                    <li>
+                        Energy efficiency
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <!-- ==================================================
+                 BUTTONS
+            =================================================== -->
+
+            <div class="buttons">
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    🚀 Submit Delivery Request
+                </button>
+
+
+                <a
+                    href="{% url 'user_dashboard' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Delivery #{{ delivery.id }} | Intelligent EV Fleet
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07152f,
+                    #111d4d,
+                    #24155c
+                );
+
+            color: #ffffff;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* ==================================================
+           NAVBAR
+        ================================================== */
+
+        .navbar {
+
+            min-height: 85px;
+
+            background:
+                rgba(
+                    4,
+                    16,
+                    38,
+                    0.96
+                );
+
+            border-bottom:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding:
+                15px 6%;
+
+        }
+
+
+        .logo {
+
+            font-size: 27px;
+
+            font-weight: 700;
+
+        }
+
+
+        .logo span {
+
+            color: #4da3ff;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            justify-content: flex-end;
+
+        }
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: white;
+
+            background:
+                #17294d;
+
+            padding:
+                12px 19px;
+
+            border-radius:
+                10px;
+
+            font-weight: 600;
+
+            transition:
+                0.2s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            background:
+                #263c68;
+
+            transform:
+                translateY(-1px);
+
+        }
+
+
+        .nav-links .logout {
+
+            background:
+                #bd3045;
+
+        }
+
+
+        .nav-links .logout:hover {
+
+            background:
+                #d33a51;
+
+        }
+
+
+        /* ==================================================
+           MAIN CONTAINER
+        ================================================== */
+
+        .container {
+
+            width: 88%;
+
+            max-width: 1200px;
+
+            margin:
+                45px auto 60px;
+
+        }
+
+
+        .back-link {
+
+            display: inline-block;
+
+            color:
+                #6eb3ff;
+
+            text-decoration: none;
+
+            margin-bottom:
+                25px;
+
+            font-weight: 600;
+
+        }
+
+
+        .back-link:hover {
+
+            color:
+                #ffffff;
+
+        }
+
+
+        .page-title {
+
+            font-size:
+                38px;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .page-subtitle {
+
+            color:
+                #9db1d7;
+
+            font-size:
+                16px;
+
+            line-height:
+                1.6;
+
+            margin-bottom:
+                30px;
+
+        }
+
+
+        /* ==================================================
+           COMMON CARD
+        ================================================== */
+
+        .card {
+
+            background:
+                rgba(
+                    18,
+                    35,
+                    69,
+                    0.90
+                );
+
+            border:
+                1px solid
+                rgba(
+                    100,
+                    160,
+                    255,
+                    0.20
+                );
+
+            border-radius:
+                18px;
+
+            padding:
+                28px;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        .section-heading {
+
+            font-size:
+                23px;
+
+            margin-bottom:
+                22px;
+
+        }
+
+
+        /* ==================================================
+           STATUS
+        ================================================== */
+
+        .status-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            margin-bottom:
+                22px;
+
+        }
+
+
+        .status-badge {
+
+            padding:
+                9px 18px;
+
+            border-radius:
+                30px;
+
+            font-size:
+                13px;
+
+            font-weight:
+                700;
+
+            background:
+                #55349a;
+
+            color:
+                #e2d4ff;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        /* ==================================================
+           INFORMATION GRID
+        ================================================== */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap:
+                17px;
+
+        }
+
+
+        .info-box {
+
+            background:
+                rgba(
+                    8,
+                    23,
+                    48,
+                    0.75
+                );
+
+            border-radius:
+                13px;
+
+            padding:
+                20px;
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.07
+                );
+
+        }
+
+
+        .info-label {
+
+            color:
+                #8ea7d0;
+
+            font-size:
+                12px;
+
+            text-transform:
+                uppercase;
+
+            margin-bottom:
+                9px;
+
+            letter-spacing:
+                0.7px;
+
+        }
+
+
+        .info-value {
+
+            font-size:
+                18px;
+
+            font-weight:
+                600;
+
+            color:
+                #ffffff;
+
+            word-break:
+                break-word;
+
+        }
+
+
+        /* ==================================================
+           ROUTE
+        ================================================== */
+
+        .route-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr
+                auto
+                1fr;
+
+            align-items:
+                center;
+
+            gap:
+                20px;
+
+        }
+
+
+        .location-box {
+
+            background:
+                rgba(
+                    8,
+                    23,
+                    48,
+                    0.75
+                );
+
+            border-radius:
+                13px;
+
+            padding:
+                23px;
+
+            text-align:
+                center;
+
+            min-height:
+                135px;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            justify-content:
+                center;
+
+        }
+
+
+        .location-icon {
+
+            font-size:
+                29px;
+
+            margin-bottom:
+                10px;
+
+        }
+
+
+        .location-label {
+
+            color:
+                #8ea7d0;
+
+            font-size:
+                12px;
+
+            text-transform:
+                uppercase;
+
+            margin-bottom:
+                8px;
+
+            letter-spacing:
+                0.7px;
+
+        }
+
+
+        .location-name {
+
+            font-size:
+                18px;
+
+            font-weight:
+                600;
+
+            line-height:
+                1.4;
+
+        }
+
+
+        .arrow {
+
+            font-size:
+                32px;
+
+            color:
+                #4da3ff;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .distance-box {
+
+            margin-top:
+                22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(
+                        33,
+                        93,
+                        166,
+                        0.35
+                    ),
+                    rgba(
+                        80,
+                        53,
+                        153,
+                        0.35
+                    )
+                );
+
+            border-radius:
+                13px;
+
+            padding:
+                20px;
+
+            text-align:
+                center;
+
+        }
+
+
+        .distance-value {
+
+            font-size:
+                30px;
+
+            font-weight:
+                700;
+
+            color:
+                #58aaff;
+
+        }
+
+
+        .distance-label {
+
+            color:
+                #9db1d7;
+
+            margin-top:
+                6px;
+
+            font-size:
+                14px;
+
+        }
+
+
+        /* ==================================================
+           AI CARD
+        ================================================== */
+
+        .ai-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(
+                        30,
+                        45,
+                        91,
+                        0.95
+                    ),
+                    rgba(
+                        50,
+                        30,
+                        93,
+                        0.95
+                    )
+                );
+
+            border:
+                1px solid
+                rgba(
+                    130,
+                    120,
+                    255,
+                    0.25
+                );
+
+            border-radius:
+                18px;
+
+            padding:
+                30px;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        .ai-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        .ai-title {
+
+            font-size:
+                24px;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .ai-status {
+
+            background:
+                #143f34;
+
+            color:
+                #4ee3a2;
+
+            padding:
+                8px 14px;
+
+            border-radius:
+                20px;
+
+            font-size:
+                11px;
+
+            font-weight:
+                700;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        /* ==================================================
+           AI METRICS
+        ================================================== */
+
+        .metrics-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap:
+                18px;
+
+        }
+
+
+        .metric {
+
+            background:
+                rgba(
+                    5,
+                    16,
+                    38,
+                    0.55
+                );
+
+            border-radius:
+                13px;
+
+            padding:
+                21px;
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.07
+                );
+
+        }
+
+
+        .metric-label {
+
+            color:
+                #9db1d7;
+
+            font-size:
+                13px;
+
+            margin-bottom:
+                10px;
+
+        }
+
+
+        .metric-value {
+
+            font-size:
+                23px;
+
+            font-weight:
+                700;
+
+            line-height:
+                1.3;
+
+        }
+
+
+        .blue {
+
+            color:
+                #55aaff;
+
+        }
+
+
+        .green {
+
+            color:
+                #4ee3a2;
+
+        }
+
+
+        .purple {
+
+            color:
+                #b391ff;
+
+        }
+
+
+        /* ==================================================
+           OPTIMIZATION SCORE
+        ================================================== */
+
+        .optimization-score {
+
+            margin-top:
+                22px;
+
+            padding:
+                23px;
+
+            border-radius:
+                14px;
+
+            background:
+                rgba(
+                    7,
+                    17,
+                    40,
+                    0.65
+                );
+
+        }
+
+
+        .score-top {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            margin-bottom:
+                13px;
+
+        }
+
+
+        .score-title {
+
+            font-weight:
+                600;
+
+        }
+
+
+        .score-value {
+
+            font-size:
+                25px;
+
+            font-weight:
+                700;
+
+            color:
+                #b391ff;
+
+        }
+
+
+        .progress-bar {
+
+            width:
+                100%;
+
+            height:
+                10px;
+
+            background:
+                #1b2a4c;
+
+            border-radius:
+                10px;
+
+            overflow:
+                hidden;
+
+        }
+
+
+        .progress-fill {
+
+            height:
+                100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #4da3ff,
+                    #9a6cff
+                );
+
+            border-radius:
+                10px;
+
+            transition:
+                width 0.5s ease;
+
+        }
+
+
+        .score-note {
+
+            color:
+                #9db1d7;
+
+            font-size:
+                13px;
+
+            margin-top:
+                11px;
+
+            line-height:
+                1.5;
+
+        }
+
+
+        /* ==================================================
+           WHY SELECTED
+        ================================================== */
+
+        .why-selected {
+
+            margin-top:
+                22px;
+
+            background:
+                rgba(
+                    5,
+                    16,
+                    38,
+                    0.48
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.07
+                );
+
+            border-radius:
+                14px;
+
+            padding:
+                22px;
+
+        }
+
+
+        .why-selected h3 {
+
+            font-size:
+                18px;
+
+            margin-bottom:
+                12px;
+
+        }
+
+
+        .why-selected p {
+
+            color:
+                #b9c7e2;
+
+            line-height:
+                1.7;
+
+            font-size:
+                14px;
+
+        }
+
+
+        .reason-list {
+
+            margin-top:
+                16px;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap:
+                12px;
+
+        }
+
+
+        .reason {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.04
+                );
+
+            padding:
+                13px;
+
+            border-radius:
+                10px;
+
+            color:
+                #d9e2f4;
+
+            font-size:
+                13px;
+
+        }
+
+
+        /* ==================================================
+           VEHICLE
+        ================================================== */
+
+        .vehicle-card {
+
+            background:
+                rgba(
+                    18,
+                    35,
+                    69,
+                    0.90
+                );
+
+            border:
+                1px solid
+                rgba(
+                    100,
+                    160,
+                    255,
+                    0.20
+                );
+
+            border-radius:
+                18px;
+
+            padding:
+                28px;
+
+        }
+
+
+        .vehicle-number {
+
+            font-size:
+                30px;
+
+            font-weight:
+                700;
+
+            color:
+                #55aaff;
+
+            margin-bottom:
+                10px;
+
+        }
+
+
+        .vehicle-text {
+
+            color:
+                #9db1d7;
+
+            line-height:
+                1.7;
+
+            font-size:
+                14px;
+
+        }
+
+
+        /* ==================================================
+           PENDING
+        ================================================== */
+
+        .pending-message {
+
+            background:
+                rgba(
+                    105,
+                    77,
+                    18,
+                    0.35
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    193,
+                    7,
+                    0.25
+                );
+
+            color:
+                #ffd86b;
+
+            padding:
+                20px;
+
+            border-radius:
+                13px;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        /* ==================================================
+           FOOTER ACTION
+        ================================================== */
+
+        .bottom-action {
+
+            margin-top:
+                28px;
+
+            text-align:
+                center;
+
+        }
+
+
+        .back-button {
+
+            display:
+                inline-block;
+
+            text-decoration:
+                none;
+
+            color:
+                #ffffff;
+
+            background:
+                #263c68;
+
+            padding:
+                13px 24px;
+
+            border-radius:
+                10px;
+
+            font-weight:
+                600;
+
+        }
+
+
+        .back-button:hover {
+
+            background:
+                #355384;
+
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (
+            max-width: 850px
+        ) {
+
+            .navbar {
+
+                padding:
+                    15px 4%;
+
+            }
+
+
+            .logo {
+
+                font-size:
+                    21px;
+
+            }
+
+
+            .nav-links {
+
+                gap:
+                    6px;
+
+            }
+
+
+            .nav-links a {
+
+                padding:
+                    9px 11px;
+
+                font-size:
+                    13px;
+
+            }
+
+
+            .container {
+
+                width:
+                    92%;
+
+                margin-top:
+                    30px;
+
+            }
+
+
+            .page-title {
+
+                font-size:
+                    30px;
+
+            }
+
+
+            .info-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .route-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .arrow {
+
+                transform:
+                    rotate(90deg);
+
+                text-align:
+                    center;
+
+            }
+
+
+            .metrics-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .reason-list {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .status-header,
+            .ai-header {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+
+            }
+
+        }
+
+
+        @media (
+            max-width: 500px
+        ) {
+
+            .navbar {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap:
+                    12px;
+
+            }
+
+
+            .nav-links {
+
+                width:
+                    100%;
+
+            }
+
+
+            .nav-links a {
+
+                flex:
+                    1;
+
+                text-align:
+                    center;
+
+            }
+
+
+            .card,
+            .ai-card,
+            .vehicle-card {
+
+                padding:
+                    20px;
+
+            }
+
+
+            .page-title {
+
+                font-size:
+                    27px;
+
+            }
+
+
+            .metric-value {
+
+                font-size:
+                    20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         NAVIGATION
+    ================================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            ⚡ Intelligent EV
+            <span>Fleet</span>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="{% url 'user_dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'my_deliveries' %}">
+                My Deliveries
+            </a>
+
+            <a
+                href="{% url 'user_logout' %}"
+                class="logout"
+            >
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ==================================================
+         MAIN
+    ================================================== -->
+
+    <main class="container">
+
+
+        <a
+            href="{% url 'my_deliveries' %}"
+            class="back-link"
+        >
+            ← Back to My Deliveries
+        </a>
+
+
+        <h1 class="page-title">
+
+            Delivery #{{ delivery.id }}
+
+        </h1>
+
+
+        <p class="page-subtitle">
+
+            Complete delivery information and
+            intelligent EV optimization analysis.
+
+        </p>
+
+
+
+        <!-- ==================================================
+             DELIVERY INFORMATION
+        ================================================== -->
+
+        <section class="card">
+
+
+            <div class="status-header">
+
+                <h2>
+                    📦 Delivery Information
+                </h2>
+
+
+                <div class="status-badge">
+
+                    {{ delivery.get_status_display }}
+
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Package Weight
+                    </div>
+
+                    <div class="info-value">
+
+                        {{ delivery.package_weight|floatformat:1 }}
+                        kg
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Requested Date
+                    </div>
+
+                    <div class="info-value">
+
+                        {{ delivery.created_at|date:"d M Y, h:i A" }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Pickup Location
+                    </div>
+
+                    <div class="info-value">
+
+                        {{ delivery.pickup_location }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Destination
+                    </div>
+
+                    <div class="info-value">
+
+                        {{ delivery.delivery_location }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             ROUTE
+        ================================================== -->
+
+        <section class="card">
+
+
+            <h2 class="section-heading">
+
+                🛣️ Delivery Route
+
+            </h2>
+
+
+            <div class="route-grid">
+
+
+                <div class="location-box">
+
+                    <div class="location-icon">
+                        📍
+                    </div>
+
+                    <div class="location-label">
+                        Pickup
+                    </div>
+
+                    <div class="location-name">
+
+                        {{ delivery.pickup_location }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="arrow">
+
+                    →
+
+                </div>
+
+
+                <div class="location-box">
+
+                    <div class="location-icon">
+                        🎯
+                    </div>
+
+                    <div class="location-label">
+                        Destination
+                    </div>
+
+                    <div class="location-name">
+
+                        {{ delivery.delivery_location }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            {% if delivery.route_distance %}
+
+                <div class="distance-box">
+
+                    <div class="distance-value">
+
+                        {{ delivery.route_distance|floatformat:2 }}
+                        km
+
+                    </div>
+
+                    <div class="distance-label">
+
+                        Estimated Route Distance
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="pending-message"
+                     style="margin-top: 22px;">
+
+                    Route distance will be available
+                    after the delivery is processed.
+
+                </div>
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             AI OPTIMIZATION
+        ================================================== -->
+
+        <section class="ai-card">
+
+
+            <div class="ai-header">
+
+                <div class="ai-title">
+
+                    🤖 AI Optimization Analysis
+
+                </div>
+
+
+                {% if delivery.predicted_efficiency %}
+
+                    <div class="ai-status">
+
+                        ● ML ANALYSIS COMPLETED
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            {% if delivery.predicted_efficiency %}
+
+
+                <div class="metrics-grid">
+
+
+                    <!-- EFFICIENCY -->
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+
+                            Predicted Efficiency
+
+                        </div>
+
+                        <div class="metric-value blue">
+
+                            {{ delivery.predicted_efficiency|floatformat:2 }}
+
+                            km/kWh
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RANGE -->
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+
+                            Available EV Range
+
+                        </div>
+
+                        <div class="metric-value green">
+
+                            {% if delivery.usable_range %}
+
+                                {{ delivery.usable_range|floatformat:2 }}
+                                km
+
+                            {% else %}
+
+                                Not available
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ENERGY -->
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+
+                            Estimated Energy Required
+
+                        </div>
+
+                        <div class="metric-value purple">
+
+                            {% if delivery.estimated_energy_required %}
+
+                                {{ delivery.estimated_energy_required|floatformat:2 }}
+                                kWh
+
+                            {% else %}
+
+                                Not available
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- SCORE -->
+
+                <div class="optimization-score">
+
+
+                    <div class="score-top">
+
+                        <div class="score-title">
+
+                            🧠 Overall Optimization Score
+
+                        </div>
+
+
+                        <div class="score-value">
+
+                            {{ delivery.optimization_score|floatformat:3 }}
+
+                        </div>
+
+                    </div>
+
+
+                    {% if delivery.optimization_score %}
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill"
+                                style="
+                                    width:
+                                    {% widthratio delivery.optimization_score 1 100 %}%;
+                                "
+                            ></div>
+
+                        </div>
+
+                        <div class="score-note">
+
+                            Higher scores indicate a more suitable
+                            vehicle selection according to the
+                            optimization system.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- WHY SELECTED -->
+
+                {% if delivery.assigned_vehicle %}
+
+                    <div class="why-selected">
+
+
+                        <h3>
+
+                            💡 Why was this EV selected?
+
+                        </h3>
+
+
+                        <p>
+
+                            The Intelligent EV Fleet system
+                            automatically evaluated the available
+                            vehicles and selected
+                            <strong>{{ delivery.assigned_vehicle }}</strong>
+                            for this delivery.
+
+                            The selection considers the predicted
+                            energy efficiency, available vehicle
+                            range, estimated energy requirement,
+                            package weight and route distance.
+
+                        </p>
+
+
+                        <div class="reason-list">
+
+
+                            <div class="reason">
+
+                                ⚡
+                                Predicted efficiency:
+                                <strong>
+                                    {{ delivery.predicted_efficiency|floatformat:2 }}
+                                    km/kWh
+                                </strong>
+
+                            </div>
+
+
+                            {% if delivery.route_distance %}
+
+                                <div class="reason">
+
+                                    🛣️
+                                    Route:
+                                    <strong>
+                                        {{ delivery.route_distance|floatformat:2 }}
+                                        km
+                                    </strong>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if delivery.usable_range %}
+
+                                <div class="reason">
+
+                                    🔋
+                                    Usable range:
+                                    <strong>
+                                        {{ delivery.usable_range|floatformat:2 }}
+                                        km
+                                    </strong>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if delivery.estimated_energy_required %}
+
+                                <div class="reason">
+
+                                    🔌
+                                    Estimated energy:
+                                    <strong>
+                                        {{ delivery.estimated_energy_required|floatformat:2 }}
+                                        kWh
+                                    </strong>
+
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+            {% else %}
+
+                <div class="pending-message">
+
+                    ⚠️ AI optimization has not been completed
+                    for this delivery yet.
+
+                    The request may still be pending vehicle
+                    assignment.
+
+                </div>
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             ASSIGNED VEHICLE
+        ================================================== -->
+
+        <section class="vehicle-card">
+
+
+            <h2 class="section-heading">
+
+                ⚡ Assigned Electric Vehicle
+
+            </h2>
+
+
+            {% if delivery.assigned_vehicle %}
+
+
+                <div class="vehicle-number">
+
+                    {{ delivery.assigned_vehicle }}
+
+                </div>
+
+
+                <div class="vehicle-text">
+
+                    This EV was automatically selected by
+                    the Intelligent EV Fleet optimization
+                    system based on vehicle availability,
+                    predicted energy efficiency, battery
+                    level, range, package load and estimated
+                    route distance.
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="pending-message">
+
+                    No EV has been assigned yet.
+
+                    Your delivery request is currently
+                    pending and will be assigned when a
+                    suitable vehicle becomes available.
+
+                </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             BOTTOM ACTION
+        ================================================== -->
+
+        <div class="bottom-action">
+
+            <a
+                href="{% url 'my_deliveries' %}"
+                class="back-button"
+            >
+
+                ← Back to My Deliveries
+
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

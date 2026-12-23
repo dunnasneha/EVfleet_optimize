@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Deliveries | Intelligent EV Fleet</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07152f,
+                    #151c45,
+                    #211b55
+                );
+
+            color: white;
+
+            min-height: 100vh;
+        }
+
+
+        /* ==================================================
+           NAVBAR
+        ================================================== */
+
+        .navbar {
+
+            background: #071329;
+
+            padding: 20px 6%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            border-bottom:
+                1px solid #263556;
+        }
+
+
+        .brand {
+
+            font-size: 26px;
+
+            font-weight: bold;
+        }
+
+
+        .brand span {
+
+            color: #4da3ff;
+        }
+
+
+        .nav-buttons {
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .nav-buttons a {
+
+            text-decoration: none;
+
+            color: white;
+
+            background: #1b2a47;
+
+            padding: 11px 18px;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+        }
+
+
+        .nav-buttons a:hover {
+
+            background: #294064;
+        }
+
+
+        .logout {
+
+            background: #a52a3d !important;
+        }
+
+
+        /* ==================================================
+           MAIN
+        ================================================== */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1450px;
+
+            margin: 35px auto;
+        }
+
+
+        /* ==================================================
+           PAGE HEADER
+        ================================================== */
+
+        .page-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 30px;
+
+            gap: 20px;
+        }
+
+
+        .page-header h1 {
+
+            margin: 0;
+
+            font-size: 40px;
+        }
+
+
+        .page-header h1 span {
+
+            color: #4da3ff;
+        }
+
+
+        .page-header p {
+
+            margin-top: 10px;
+
+            color: #9db1d0;
+
+            font-size: 17px;
+        }
+
+
+        .request-btn {
+
+            text-decoration: none;
+
+            background: #2868e8;
+
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+
+        .request-btn:hover {
+
+            background: #3979f5;
+        }
+
+
+        /* ==================================================
+           SEARCH + FILTER
+        ================================================== */
+
+        .control-card {
+
+            background: #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .controls {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 220px;
+
+            gap: 15px;
+        }
+
+
+        .search-box,
+        .filter-box {
+
+            width: 100%;
+
+            padding: 14px 16px;
+
+            border:
+                1px solid #34496d;
+
+            border-radius: 9px;
+
+            background: #172641;
+
+            color: white;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        .search-box:focus,
+        .filter-box:focus {
+
+            border-color: #4da3ff;
+        }
+
+
+        .search-box::placeholder {
+
+            color: #8295b5;
+        }
+
+
+        .filter-box option {
+
+            background: #172641;
+
+            color: white;
+        }
+
+
+        /* ==================================================
+           DELIVERY CARD
+        ================================================== */
+
+        .delivery-card {
+
+            background: #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            margin-bottom: 20px;
+
+            transition:
+                transform 0.2s,
+                border-color 0.2s;
+        }
+
+
+        .delivery-card:hover {
+
+            transform: translateY(-2px);
+
+            border-color: #405b87;
+        }
+
+
+        /* ==================================================
+           DELIVERY TOP
+        ================================================== */
+
+        .delivery-top {
+
+            padding: 20px 24px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            border-bottom:
+                1px solid #293b5d;
+
+            gap: 15px;
+        }
+
+
+        .delivery-id {
+
+            color: #62a9ff;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+
+        .delivery-id:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .date {
+
+            color: #8495b0;
+
+            font-size: 14px;
+
+            margin-top: 6px;
+        }
+
+
+        /* ==================================================
+           STATUS
+        ================================================== */
+
+        .status {
+
+            display: inline-block;
+
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        .status-pending {
+
+            background: #5a4300;
+
+            color: #ffd04a;
+        }
+
+
+        .status-assigned {
+
+            background: #3b2d78;
+
+            color: #b59cff;
+        }
+
+
+        .status-delivered {
+
+            background: #145c3a;
+
+            color: #48df88;
+        }
+
+
+        .status-default {
+
+            background: #263653;
+
+            color: #c7d3e8;
+        }
+
+
+        /* ==================================================
+           DELIVERY BODY
+        ================================================== */
+
+        .delivery-body {
+
+            padding: 24px;
+        }
+
+
+        /* ==================================================
+           ROUTE
+        ================================================== */
+
+        .route {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 50px 1fr;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .location {
+
+            background: #172641;
+
+            padding: 18px;
+
+            border-radius: 10px;
+        }
+
+
+        .location-label {
+
+            color: #8495b0;
+
+            font-size: 13px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 7px;
+        }
+
+
+        .location-value {
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            line-height: 1.4;
+
+            word-break: break-word;
+        }
+
+
+        .arrow {
+
+            text-align: center;
+
+            font-size: 25px;
+
+            color: #4da3ff;
+        }
+
+
+        /* ==================================================
+           BASIC DETAILS
+        ================================================== */
+
+        .details-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .detail-box {
+
+            background: #172641;
+
+            border-radius: 10px;
+
+            padding: 17px;
+        }
+
+
+        .detail-label {
+
+            color: #8495b0;
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .detail-value {
+
+            font-size: 16px;
+
+            font-weight: bold;
+        }
+
+
+        .ev {
+
+            color: #62a9ff;
+        }
+
+
+        .not-assigned {
+
+            color: #8495b0;
+
+            font-style: italic;
+        }
+
+
+        /* ==================================================
+           AI SECTION
+        ================================================== */
+
+        .ai-section {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #111f3b,
+                    #172b4b
+                );
+
+            border:
+                1px solid #30476d;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            margin-top: 5px;
+        }
+
+
+        .ai-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .ai-title {
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+
+        .ai-title span {
+
+            color: #8fbaff;
+        }
+
+
+        .ai-badge {
+
+            background: #183d31;
+
+            color: #59e69a;
+
+            border:
+                1px solid #286847;
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+
+        .ai-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .ai-item {
+
+            background: #0e1b31;
+
+            border-radius: 9px;
+
+            padding: 15px;
+        }
+
+
+        .ai-label {
+
+            color: #8495b0;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .ai-value {
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            color: #e8eef8;
+        }
+
+
+        .ai-value.blue {
+
+            color: #62a9ff;
+        }
+
+
+        .ai-value.green {
+
+            color: #48df88;
+        }
+
+
+        .ai-value.purple {
+
+            color: #b59cff;
+        }
+
+
+        .ai-value.yellow {
+
+            color: #ffd04a;
+        }
+
+
+        .ai-not-available {
+
+            color: #8495b0;
+
+            font-style: italic;
+
+            font-size: 14px;
+        }
+
+
+        /* ==================================================
+           DELIVERY FOOTER
+        ================================================== */
+
+        .delivery-footer {
+
+            padding: 18px 24px;
+
+            border-top:
+                1px solid #293b5d;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .optimization-note {
+
+            color: #8495b0;
+
+            font-size: 13px;
+        }
+
+
+        .details-btn {
+
+            text-decoration: none;
+
+            background: #1b2a47;
+
+            color: #62a9ff;
+
+            border:
+                1px solid #34496d;
+
+            padding: 10px 17px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+
+        .details-btn:hover {
+
+            background: #263b60;
+        }
+
+
+        /* ==================================================
+           EMPTY STATE
+        ================================================== */
+
+        .empty {
+
+            background: #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            padding: 65px 25px;
+
+            color: #8fa2c0;
+        }
+
+
+        .empty-icon {
+
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .empty h2 {
+
+            color: white;
+
+            margin-bottom: 10px;
+        }
+
+
+        .empty p {
+
+            margin-bottom: 20px;
+        }
+
+
+        .empty-btn {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: #2868e8;
+
+            color: white;
+
+            padding: 12px 20px;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+        }
+
+
+        /* ==================================================
+           NO SEARCH RESULTS
+        ================================================== */
+
+        .no-results {
+
+            display: none;
+
+            background: #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 15px;
+
+            padding: 45px 20px;
+
+            text-align: center;
+
+            color: #8fa2c0;
+
+            margin-top: 20px;
+        }
+
+
+        .no-results strong {
+
+            display: block;
+
+            color: white;
+
+            font-size: 20px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 1100px) {
+
+            .ai-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 900px) {
+
+            .controls {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .details-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .page-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .page-header h1 {
+
+                font-size: 32px;
+            }
+
+
+            .route {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .arrow {
+
+                transform: rotate(90deg);
+            }
+
+
+            .details-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .ai-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .delivery-top {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .delivery-footer {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     NAVBAR
+======================================================= -->
+
+<div class="navbar">
+
+
+    <div class="brand">
+
+        ⚡ Intelligent EV
+        <span>Fleet</span>
+
+    </div>
+
+
+    <div class="nav-buttons">
+
+
+        <a href="{% url 'user_dashboard' %}">
+            Dashboard
+        </a>
+
+
+        <a href="{% url 'my_deliveries' %}">
+            My Deliveries
+        </a>
+
+
+        <a
+            href="{% url 'user_logout' %}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ======================================================
+     MAIN
+======================================================= -->
+
+<div class="container">
+
+
+    <!-- ==================================================
+         HEADER
+    =================================================== -->
+
+    <div class="page-header">
+
+
+        <div>
+
+            <h1>
+                My <span>Deliveries</span>
+            </h1>
+
+            <p>
+                View and track all your delivery requests.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'request_delivery' %}"
+            class="request-btn"
+        >
+            ＋ Request Delivery
+        </a>
+
+
+    </div>
+
+
+    {% if deliveries %}
+
+
+        <!-- ==================================================
+             SEARCH + FILTER
+        =================================================== -->
+
+        <div class="control-card">
+
+
+            <div class="controls">
+
+
+                <input
+                    type="text"
+                    id="deliverySearch"
+                    class="search-box"
+                    placeholder="🔎 Search by delivery ID, pickup, destination or EV..."
+                >
+
+
+                <select
+                    id="statusFilter"
+                    class="filter-box"
+                >
+
+                    <option value="ALL">
+                        All Statuses
+                    </option>
+
+                    <option value="PENDING">
+                        Pending
+                    </option>
+
+                    <option value="ASSIGNED">
+                        Assigned
+                    </option>
+
+                    <option value="DELIVERED">
+                        Delivered
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ==================================================
+             DELIVERY LIST
+        =================================================== -->
+
+        <div id="deliveryList">
+
+
+            {% for delivery in deliveries %}
+
+
+                <div
+                    class="delivery-card"
+                    data-search="
+                        {{ delivery.id }}
+                        {{ delivery.pickup_location }}
+                        {{ delivery.delivery_location }}
+                        {{ delivery.assigned_vehicle }}
+                    "
+                    data-status="{{ delivery.status }}"
+                >
+
+
+                    <!-- ======================================
+                         DELIVERY TOP
+                    ======================================= -->
+
+                    <div class="delivery-top">
+
+
+                        <div>
+
+                            <a
+                                href="{% url 'delivery_detail' delivery.id %}"
+                                class="delivery-id"
+                            >
+                                📦 Delivery #{{ delivery.id }}
+                            </a>
+
+
+                            <div class="date">
+
+                                Requested on
+                                {{ delivery.created_at|date:"d M Y, h:i A" }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+
+                            {% if delivery.status == "PENDING" %}
+
+                                <span
+                                    class="status status-pending"
+                                >
+                                    Pending
+                                </span>
+
+
+                            {% elif delivery.status == "ASSIGNED" %}
+
+                                <span
+                                    class="status status-assigned"
+                                >
+                                    Assigned
+                                </span>
+
+
+                            {% elif delivery.status == "DELIVERED" %}
+
+                                <span
+                                    class="status status-delivered"
+                                >
+                                    Delivered
+                                </span>
+
+
+                            {% else %}
+
+                                <span
+                                    class="status status-default"
+                                >
+                                    {{ delivery.status }}
+                                </span>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- ======================================
+                         DELIVERY BODY
+                    ======================================= -->
+
+                    <div class="delivery-body">
+
+
+                        <!-- ==================================
+                             ROUTE
+                        =================================== -->
+
+                        <div class="route">
+
+
+                            <div class="location">
+
+
+                                <div class="location-label">
+                                    Pickup
+                                </div>
+
+
+                                <div class="location-value">
+
+                                    {{ delivery.pickup_location }}
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="arrow">
+                                →
+                            </div>
+
+
+                            <div class="location">
+
+
+                                <div class="location-label">
+                                    Destination
+                                </div>
+
+
+                                <div class="location-value">
+
+                                    {{ delivery.delivery_location }}
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- ==================================
+                             BASIC DETAILS
+                        =================================== -->
+
+                        <div class="details-grid">
+
+
+                            <div class="detail-box">
+
+
+                                <div class="detail-label">
+                                    Package Weight
+                                </div>
+
+
+                                <div class="detail-value">
+
+                                    {{ delivery.package_weight }}
+                                    kg
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="detail-box">
+
+
+                                <div class="detail-label">
+                                    Assigned EV
+                                </div>
+
+
+                                {% if delivery.assigned_vehicle %}
+
+                                    <div
+                                        class="detail-value ev"
+                                    >
+
+                                        ⚡
+                                        {{ delivery.assigned_vehicle }}
+
+                                    </div>
+
+                                {% else %}
+
+                                    <div
+                                        class="detail-value not-assigned"
+                                    >
+
+                                        Not assigned
+
+                                    </div>
+
+                                {% endif %}
+
+
+                            </div>
+
+
+                            <div class="detail-box">
+
+
+                                <div class="detail-label">
+                                    Current Status
+                                </div>
+
+
+                                <div class="detail-value">
+
+                                    {{ delivery.status|title }}
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- ==================================
+                             AI OPTIMIZATION
+                        =================================== -->
+
+                        {% if delivery.predicted_efficiency or delivery.route_distance or delivery.usable_range or delivery.estimated_energy_required or delivery.optimization_score %}
+
+
+                            <div class="ai-section">
+
+
+                                <div class="ai-header">
+
+
+                                    <div class="ai-title">
+
+                                        🤖 AI
+                                        <span>Optimization Analysis</span>
+
+                                    </div>
+
+
+                                    <div class="ai-badge">
+
+                                        AI ANALYSIS AVAILABLE
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <div class="ai-grid">
+
+
+                                    <!-- PREDICTED EFFICIENCY -->
+
+                                    <div class="ai-item">
+
+
+                                        <div class="ai-label">
+
+                                            Predicted Efficiency
+
+                                        </div>
+
+
+                                        {% if delivery.predicted_efficiency %}
+
+                                            <div
+                                                class="ai-value green"
+                                            >
+
+                                                {{ delivery.predicted_efficiency|floatformat:2 }}
+                                                km/kWh
+
+                                            </div>
+
+                                        {% else %}
+
+                                            <div
+                                                class="ai-not-available"
+                                            >
+
+                                                Not available
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                    </div>
+
+
+                                    <!-- ROUTE DISTANCE -->
+
+                                    <div class="ai-item">
+
+
+                                        <div class="ai-label">
+
+                                            Route Distance
+
+                                        </div>
+
+
+                                        {% if delivery.route_distance %}
+
+                                            <div
+                                                class="ai-value blue"
+                                            >
+
+                                                {{ delivery.route_distance|floatformat:2 }}
+                                                km
+
+                                            </div>
+
+                                        {% else %}
+
+                                            <div
+                                                class="ai-not-available"
+                                            >
+
+                                                Not available
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                    </div>
+
+
+                                    <!-- USABLE RANGE -->
+
+                                    <div class="ai-item">
+
+
+                                        <div class="ai-label">
+
+                                            EV Usable Range
+
+                                        </div>
+
+
+                                        {% if delivery.usable_range %}
+
+                                            <div
+                                                class="ai-value yellow"
+                                            >
+
+                                                {{ delivery.usable_range|floatformat:2 }}
+                                                km
+
+                                            </div>
+
+                                        {% else %}
+
+                                            <div
+                                                class="ai-not-available"
+                                            >
+
+                                                Not available
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                    </div>
+
+
+                                    <!-- ENERGY -->
+
+                                    <div class="ai-item">
+
+
+                                        <div class="ai-label">
+
+                                            Estimated Energy
+
+                                        </div>
+
+
+                                        {% if delivery.estimated_energy_required %}
+
+                                            <div
+                                                class="ai-value purple"
+                                            >
+
+                                                {{ delivery.estimated_energy_required|floatformat:2 }}
+                                                kWh
+
+                                            </div>
+
+                                        {% else %}
+
+                                            <div
+                                                class="ai-not-available"
+                                            >
+
+                                                Not available
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <!-- OPTIMIZATION SCORE -->
+
+                                {% if delivery.optimization_score %}
+
+                                    <div
+                                        style="
+                                            margin-top: 12px;
+                                            background: #0e1b31;
+                                            border-radius: 9px;
+                                            padding: 15px;
+                                        "
+                                    >
+
+                                        <div
+                                            class="ai-label"
+                                        >
+
+                                            🧠 Optimization Score
+
+                                        </div>
+
+
+                                        <div
+                                            class="ai-value purple"
+                                        >
+
+                                            {{ delivery.optimization_score|floatformat:3 }}
+
+                                        </div>
+
+                                    </div>
+
+                                {% endif %}
+
+
+                            </div>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                    <!-- ======================================
+                         FOOTER
+                    ======================================= -->
+
+                    <div class="delivery-footer">
+
+
+                        {% if delivery.predicted_efficiency or delivery.optimization_score %}
+
+                            <div class="optimization-note">
+
+                                🤖 EV selection optimized automatically
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="optimization-note">
+
+                                ⏳ AI analysis not available yet
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <a
+                            href="{% url 'delivery_detail' delivery.id %}"
+                            class="details-btn"
+                        >
+                            View Full Details →
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <!-- ==================================================
+             NO SEARCH RESULTS
+        =================================================== -->
+
+        <div
+            id="noResults"
+            class="no-results"
+        >
+
+            <strong>
+                No deliveries found
+            </strong>
+
+            Try changing your search text or status filter.
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- ==================================================
+             EMPTY STATE
+        =================================================== -->
+
+        <div class="empty">
+
+
+            <div class="empty-icon">
+                📦
+            </div>
+
+
+            <h2>
+                No Deliveries Yet
+            </h2>
+
+
+            <p>
+                You have not submitted any delivery requests.
+            </p>
+
+
+            <a
+                href="{% url 'request_delivery' %}"
+                class="empty-btn"
+            >
+                Request Your First Delivery
+            </a>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+<!-- ======================================================
+     SEARCH + FILTER JAVASCRIPT
+======================================================= -->
+
+<script>
+
+    const searchInput =
+        document.getElementById(
+            "deliverySearch"
+        );
+
+
+    const statusFilter =
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+    const deliveryCards =
+        document.querySelectorAll(
+            ".delivery-card"
+        );
+
+
+    const noResults =
+        document.getElementById(
+            "noResults"
+        );
+
+
+    function filterDeliveries() {
+
+        if (
+            !searchInput
+            ||
+            !statusFilter
+        ) {
+
+            return;
+
+        }
+
+
+        const searchText =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        const selectedStatus =
+            statusFilter.value;
+
+
+        let visibleCount = 0;
+
+
+        deliveryCards.forEach(
+            function(card) {
+
+
+                const searchableText =
+                    card.dataset.search
+                        .toLowerCase();
+
+
+                const cardStatus =
+                    card.dataset.status;
+
+
+                const matchesSearch =
+                    searchableText.includes(
+                        searchText
+                    );
+
+
+                const matchesStatus =
+                    selectedStatus === "ALL"
+                    ||
+                    cardStatus === selectedStatus;
+
+
+                if (
+                    matchesSearch
+                    &&
+                    matchesStatus
+                ) {
+
+                    card.style.display =
+                        "block";
+
+                    visibleCount++;
+
+                }
+                else {
+
+                    card.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+        if (noResults) {
+
+            if (visibleCount === 0) {
+
+                noResults.style.display =
+                    "block";
+
+            }
+            else {
+
+                noResults.style.display =
+                    "none";
+
+            }
+
+        }
+
+    }
+
+
+    if (searchInput) {
+
+        searchInput.addEventListener(
+            "input",
+            filterDeliveries
+        );
+
+    }
+
+
+    if (statusFilter) {
+
+        statusFilter.addEventListener(
+            "change",
+            filterDeliveries
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

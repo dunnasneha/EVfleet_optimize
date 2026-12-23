@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Admin Dashboard | Intelligent EV Fleet
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #07152f,
+                    #151c45,
+                    #211b55
+                );
+
+            color: white;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* ==================================================
+           NAVBAR
+        ================================================== */
+
+        .navbar {
+
+            background: #071329;
+
+            padding:
+                20px 5%;
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            border-bottom:
+                1px solid #263556;
+
+        }
+
+
+        .brand {
+
+            font-size: 26px;
+
+            font-weight: bold;
+
+        }
+
+
+        .brand span {
+
+            color: #4da3ff;
+
+        }
+
+
+        .nav-buttons {
+
+            display: flex;
+
+            gap: 12px;
+
+        }
+
+
+        .nav-buttons a {
+
+            text-decoration: none;
+
+            color: white;
+
+            background: #1b2a47;
+
+            padding:
+                11px 18px;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+
+            transition: 0.2s;
+
+        }
+
+
+        .nav-buttons a:hover {
+
+            background: #294064;
+
+        }
+
+
+        .logout {
+
+            background:
+                #a52a3d !important;
+
+        }
+
+
+        /* ==================================================
+           MAIN CONTAINER
+        ================================================== */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1500px;
+
+            margin:
+                35px auto 60px;
+
+        }
+
+
+        /* ==================================================
+           HEADER
+        ================================================== */
+
+        .page-header {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .page-header h1 {
+
+            margin: 0;
+
+            font-size: 36px;
+
+        }
+
+
+        .page-header p {
+
+            color: #9db1d0;
+
+            margin-top: 8px;
+
+            font-size: 16px;
+
+        }
+
+
+        /* ==================================================
+           TOP STATISTICS
+        ================================================== */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .stat-card {
+
+            background:
+                #14223d;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 15px;
+
+            padding: 24px;
+
+            transition:
+                transform 0.2s;
+
+        }
+
+
+        .stat-card:hover {
+
+            transform:
+                translateY(-3px);
+
+        }
+
+
+        .stat-title {
+
+            color: #9db1d0;
+
+            font-size: 15px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .stat-number {
+
+            font-size: 32px;
+
+            font-weight: bold;
+
+        }
+
+
+        .blue {
+
+            color: #62a9ff;
+
+        }
+
+
+        .green {
+
+            color: #48df88;
+
+        }
+
+
+        .yellow {
+
+            color: #ffd04a;
+
+        }
+
+
+        .purple {
+
+            color: #aa8cff;
+
+        }
+
+
+        /* ==================================================
+           SECTION TITLE
+        ================================================== */
+
+        .section-title {
+
+            font-size: 24px;
+
+            margin:
+                30px 0 18px;
+
+        }
+
+
+        /* ==================================================
+           ANALYTICS
+        ================================================== */
+
+        .analytics-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .analytics-card {
+
+            background:
+                #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+        }
+
+
+        .analytics-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .analytics-header h2 {
+
+            margin: 0;
+
+            font-size: 21px;
+
+        }
+
+
+        .analytics-icon {
+
+            font-size: 27px;
+
+        }
+
+
+        .analytics-row {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .analytics-label {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            margin-bottom: 8px;
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+        }
+
+
+        .analytics-value {
+
+            font-weight: bold;
+
+            color: white;
+
+        }
+
+
+        .progress {
+
+            height: 10px;
+
+            background:
+                #243451;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+        }
+
+
+        .progress-bar {
+
+            height: 100%;
+
+            width: 0%;
+
+            border-radius: 20px;
+
+            transition:
+                width 0.8s ease;
+
+        }
+
+
+        .progress-blue {
+
+            background:
+                #3b82f6;
+
+        }
+
+
+        .progress-yellow {
+
+            background:
+                #eab308;
+
+        }
+
+
+        .progress-purple {
+
+            background:
+                #8b5cf6;
+
+        }
+
+
+        .progress-green {
+
+            background:
+                #22c55e;
+
+        }
+
+
+        .analytics-summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-top: 22px;
+
+        }
+
+
+        .summary-box {
+
+            background:
+                #172641;
+
+            border-radius: 10px;
+
+            padding: 15px;
+
+            text-align: center;
+
+        }
+
+
+        .summary-number {
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            color: white;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .summary-label {
+
+            color: #9db1d0;
+
+            font-size: 12px;
+
+        }
+
+
+        /* ==================================================
+           ML STATUS
+        ================================================== */
+
+        .ml-card {
+
+            background:
+                #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .ml-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .ml-header h2 {
+
+            margin: 0;
+
+            font-size: 24px;
+
+        }
+
+
+        .status-badge {
+
+            background:
+                #145c3a;
+
+            color:
+                #48df88;
+
+            padding:
+                8px 15px;
+
+            border-radius:
+                20px;
+
+            font-weight:
+                bold;
+
+            font-size:
+                14px;
+
+        }
+
+
+        .ml-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .ml-item {
+
+            background:
+                #172641;
+
+            border-radius:
+                10px;
+
+            padding:
+                18px;
+
+        }
+
+
+        .ml-item-title {
+
+            color:
+                #9db1d0;
+
+            font-size:
+                14px;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .ml-item-value {
+
+            font-size:
+                20px;
+
+            font-weight:
+                bold;
+
+            color:
+                #62a9ff;
+
+        }
+
+
+        .ml-description {
+
+            margin-top:
+                20px;
+
+            padding:
+                15px;
+
+            background:
+                #0c1830;
+
+            border-radius:
+                10px;
+
+            color:
+                #aebed8;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        /* ==================================================
+           REQUESTS
+        ================================================== */
+
+        .requests-card {
+
+            background:
+                #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius:
+                15px;
+
+            margin-bottom:
+                35px;
+
+            overflow:
+                hidden;
+
+        }
+
+
+        .requests-header {
+
+            padding:
+                25px;
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            border-bottom:
+                1px solid #293b5d;
+
+        }
+
+
+        .requests-header h2 {
+
+            margin: 0;
+
+            font-size:
+                24px;
+
+        }
+
+
+        .view-all {
+
+            color:
+                #62a9ff;
+
+            text-decoration:
+                none;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .view-all:hover {
+
+            color:
+                #8ac2ff;
+
+        }
+
+
+        .table-wrapper {
+
+            width:
+                100%;
+
+            overflow-x:
+                auto;
+
+        }
+
+
+        .requests-table {
+
+            width:
+                100%;
+
+            border-collapse:
+                collapse;
+
+            min-width:
+                1050px;
+
+        }
+
+
+        .requests-table th {
+
+            text-align:
+                left;
+
+            padding:
+                16px 18px;
+
+            background:
+                #0d1930;
+
+            color:
+                #9db1d0;
+
+            font-size:
+                13px;
+
+            text-transform:
+                uppercase;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        .requests-table td {
+
+            padding:
+                17px 18px;
+
+            border-top:
+                1px solid #263956;
+
+            color:
+                #f1f5ff;
+
+            font-size:
+                14px;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        .requests-table tr:hover td {
+
+            background:
+                #14223c;
+
+        }
+
+
+        .request-id {
+
+            color:
+                #62a9ff;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .user-name {
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .assigned-ev {
+
+            color:
+                #62a9ff;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .not-assigned {
+
+            color:
+                #7f8da8;
+
+            font-style:
+                italic;
+
+        }
+
+
+        .status {
+
+            display:
+                inline-block;
+
+            padding:
+                7px 12px;
+
+            border-radius:
+                20px;
+
+            font-size:
+                12px;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .status-assigned {
+
+            background:
+                #42347d;
+
+            color:
+                #bdaeff;
+
+        }
+
+
+        .status-pending {
+
+            background:
+                #5b4300;
+
+            color:
+                #ffd04a;
+
+        }
+
+
+        .status-delivered {
+
+            background:
+                #145c3a;
+
+            color:
+                #48df88;
+
+        }
+
+
+        .status-other {
+
+            background:
+                #263956;
+
+            color:
+                #b9c7df;
+
+        }
+
+
+        .analysis-button {
+
+            display:
+                inline-block;
+
+            padding:
+                8px 13px;
+
+            border-radius:
+                8px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2868e8,
+                    #6b4ce6
+                );
+
+            color:
+                white;
+
+            text-decoration:
+                none;
+
+            font-weight:
+                bold;
+
+            font-size:
+                12px;
+
+        }
+
+
+        .analysis-button:hover {
+
+            opacity:
+                0.9;
+
+        }
+
+
+        .empty-state {
+
+            text-align:
+                center;
+
+            padding:
+                45px 20px;
+
+            color:
+                #9db1d0;
+
+        }
+
+
+        /* ==================================================
+           SERVICES
+        ================================================== */
+
+        .services {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap:
+                20px;
+
+            margin-bottom:
+                35px;
+
+        }
+
+
+        .service-card {
+
+            background:
+                #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius:
+                15px;
+
+            padding:
+                25px;
+
+            transition:
+                transform 0.2s;
+
+        }
+
+
+        .service-card:hover {
+
+            transform:
+                translateY(-4px);
+
+        }
+
+
+        .service-icon {
+
+            font-size:
+                34px;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .service-card h3 {
+
+            margin:
+                0 0 8px;
+
+            font-size:
+                20px;
+
+        }
+
+
+        .service-card p {
+
+            color:
+                #9db1d0;
+
+            line-height:
+                1.5;
+
+            min-height:
+                45px;
+
+        }
+
+
+        .service-btn {
+
+            display:
+                inline-block;
+
+            margin-top:
+                10px;
+
+            padding:
+                10px 16px;
+
+            border-radius:
+                8px;
+
+            background:
+                #2868e8;
+
+            color:
+                white;
+
+            text-decoration:
+                none;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .service-btn:hover {
+
+            background:
+                #3979f5;
+
+        }
+
+
+        /* ==================================================
+           FLEET OVERVIEW
+        ================================================== */
+
+        .info-card {
+
+            background:
+                #101d35;
+
+            border:
+                1px solid #293b5d;
+
+            border-radius:
+                15px;
+
+            padding:
+                25px;
+
+            margin-bottom:
+                30px;
+
+        }
+
+
+        .info-card h2 {
+
+            margin-top:
+                0;
+
+        }
+
+
+        .info-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap:
+                15px;
+
+        }
+
+
+        .info-item {
+
+            background:
+                #172641;
+
+            border-radius:
+                10px;
+
+            padding:
+                18px;
+
+        }
+
+
+        .info-item strong {
+
+            display:
+                block;
+
+            margin-bottom:
+                6px;
+
+        }
+
+
+        .info-item span {
+
+            color:
+                #9db1d0;
+
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .ml-grid {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+            }
+
+
+            .services {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .info-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .analytics-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+
+                flex-direction:
+                    column;
+
+                gap:
+                    15px;
+
+            }
+
+
+            .nav-buttons {
+
+                width:
+                    100%;
+
+                justify-content:
+                    center;
+
+            }
+
+
+            .container {
+
+                width:
+                    92%;
+
+            }
+
+
+            .page-header h1 {
+
+                font-size:
+                    29px;
+
+            }
+
+
+            .stats {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .services {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .ml-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .info-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .analytics-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .analytics-summary {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .ml-header {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap:
+                    12px;
+
+            }
+
+
+            .requests-header {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap:
+                    12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     NAVBAR
+====================================================== -->
+
+<div class="navbar">
+
+
+    <div class="brand">
+
+        ⚡ Intelligent EV
+        <span>Fleet</span>
+
+    </div>
+
+
+    <div class="nav-buttons">
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+        >
+            Dashboard
+        </a>
+
+
+        <a
+            href="{% url 'admin_logout' %}"
+            class="logout"
+        >
+            Logout
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
+
+<div class="container">
+
+
+    <!-- ==================================================
+         HEADER
+    =================================================== -->
+
+    <div class="page-header">
+
+        <h1>
+            Admin Dashboard 👋
+        </h1>
+
+        <p>
+            Manage your Intelligent EV Fleet system
+            from one place.
+        </p>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         TOP STATISTICS
+    =================================================== -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total Users
+            </div>
+
+            <div class="stat-number blue">
+                {{ total_users }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total Vehicles
+            </div>
+
+            <div class="stat-number green">
+                {{ total_vehicles }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total Deliveries
+            </div>
+
+            <div class="stat-number purple">
+                {{ total_deliveries }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Charging Stations
+            </div>
+
+            <div class="stat-number yellow">
+                {{ charging_stations }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+         STEP H — FLEET ANALYTICS
+    =================================================== -->
+
+    <div class="section-title">
+
+        📊 Fleet Analytics
+
+    </div>
+
+
+    <div class="analytics-grid">
+
+
+        <!-- ==============================================
+             DELIVERY ANALYTICS
+        =============================================== -->
+
+        <div class="analytics-card">
+
+
+            <div class="analytics-header">
+
+                <h2>
+                    📦 Delivery Status
+                </h2>
+
+                <div class="analytics-icon">
+                    🚚
+                </div>
+
+            </div>
+
+
+            <!-- PENDING -->
+
+            <div class="analytics-row">
+
+                <div class="analytics-label">
+
+                    <span>
+                        Pending
+                    </span>
+
+                    <span
+                        class="analytics-value"
+                        id="pendingValue"
+                    >
+                        {{ pending_deliveries }}
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div
+                        class="
+                            progress-bar
+                            progress-yellow
+                        "
+                        id="pendingBar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ASSIGNED -->
+
+            <div class="analytics-row">
+
+                <div class="analytics-label">
+
+                    <span>
+                        Assigned
+                    </span>
+
+                    <span
+                        class="analytics-value"
+                        id="assignedValue"
+                    >
+                        {{ assigned_deliveries }}
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div
+                        class="
+                            progress-bar
+                            progress-purple
+                        "
+                        id="assignedBar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMPLETED -->
+
+            <div class="analytics-row">
+
+                <div class="analytics-label">
+
+                    <span>
+                        Completed
+                    </span>
+
+                    <span
+                        class="analytics-value"
+                        id="completedValue"
+                    >
+                        {{ completed_deliveries }}
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div
+                        class="
+                            progress-bar
+                            progress-green
+                        "
+                        id="completedBar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="analytics-summary">
+
+
+                <div class="summary-box">
+
+                    <div
+                        class="summary-number"
+                        id="deliveryTotal"
+                    >
+                        {{ total_deliveries }}
+                    </div>
+
+                    <div class="summary-label">
+                        Total
+                    </div>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <div
+                        class="summary-number"
+                        id="completionRate"
+                    >
+                        0%
+                    </div>
+
+                    <div class="summary-label">
+                        Completion Rate
+                    </div>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <div
+                        class="summary-number"
+                        id="activeRate"
+                    >
+                        0%
+                    </div>
+
+                    <div class="summary-label">
+                        Active
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ==============================================
+             VEHICLE ANALYTICS
+        =============================================== -->
+
+        <div class="analytics-card">
+
+
+            <div class="analytics-header">
+
+                <h2>
+                    🚗 Fleet Availability
+                </h2>
+
+                <div class="analytics-icon">
+                    ⚡
+                </div>
+
+            </div>
+
+
+            <div class="analytics-row">
+
+
+                <div class="analytics-label">
+
+                    <span>
+                        Available Vehicles
+                    </span>
+
+                    <span
+                        class="analytics-value"
+                        id="availableVehicleValue"
+                    >
+                        {{ available_vehicles }}
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div
+                        class="
+                            progress-bar
+                            progress-green
+                        "
+                        id="vehicleBar"
+                    ></div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="analytics-summary">
+
+
+                <div class="summary-box">
+
+                    <div
+                        class="summary-number"
+                    >
+                        {{ total_vehicles }}
+                    </div>
+
+                    <div class="summary-label">
+                        Total Vehicles
+                    </div>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <div
+                        class="summary-number"
+                        id="availablePercentage"
+                    >
+                        0%
+                    </div>
+
+                    <div class="summary-label">
+                        Available
+                    </div>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <div
+                        class="summary-number"
+                        id="busyVehicles"
+                    >
+                        0
+                    </div>
+
+                    <div class="summary-label">
+                        Not Available
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div
+                style="
+                    margin-top:22px;
+                    padding:15px;
+                    background:#0c1830;
+                    border-radius:10px;
+                    color:#aebed8;
+                    line-height:1.5;
+                "
+            >
+
+                The fleet currently has
+                <strong>
+                    {{ available_vehicles }}
+                </strong>
+                vehicle(s) available for
+                automatic delivery assignment.
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+         ML STATUS
+    =================================================== -->
+
+    <div class="section-title">
+
+        🤖 AI / ML Optimization
+
+    </div>
+
+
+    <div class="ml-card">
+
+
+        <div class="ml-header">
+
+            <h2>
+                Intelligent EV Selection System
+            </h2>
+
+
+            <div class="status-badge">
+                ● MODEL READY
+            </div>
+
+        </div>
+
+
+        <div class="ml-grid">
+
+
+            <div class="ml-item">
+
+                <div class="ml-item-title">
+                    Dataset Records
+                </div>
+
+                <div class="ml-item-value">
+                    1,197
+                </div>
+
+            </div>
+
+
+            <div class="ml-item">
+
+                <div class="ml-item-title">
+                    ML Algorithm
+                </div>
+
+                <div class="ml-item-value">
+                    Random Forest
+                </div>
+
+            </div>
+
+
+            <div class="ml-item">
+
+                <div class="ml-item-title">
+                    R² Score
+                </div>
+
+                <div class="ml-item-value">
+                    0.9178
+                </div>
+
+            </div>
+
+
+            <div class="ml-item">
+
+                <div class="ml-item-title">
+                    MAE
+                </div>
+
+                <div class="ml-item-value">
+                    0.1672
+                </div>
+
+            </div>
+
+
+            <div class="ml-item">
+
+                <div class="ml-item-title">
+                    Auto Assignment
+                </div>
+
+                <div class="ml-item-value">
+                    Enabled
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="ml-description">
+
+            <strong>
+                How it works:
+            </strong>
+
+            When a user submits a delivery request,
+            the system evaluates available EVs using
+            the trained Random Forest model. The predicted
+            energy efficiency is combined with battery level,
+            vehicle range and load capacity to calculate
+            an optimization score. The highest-scoring suitable
+            EV is automatically assigned to the delivery.
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+         RECENT USER DELIVERY REQUESTS
+    =================================================== -->
+
+    <div class="section-title">
+
+        📦 Recent User Delivery Requests
+
+    </div>
+
+
+    <div class="requests-card">
+
+
+        <div class="requests-header">
+
+            <h2>
+                Latest 15 Requests
+            </h2>
+
+
+            <a
+                href="{% url 'delivery_list' %}"
+                class="view-all"
+            >
+                View All →
+            </a>
+
+        </div>
+
+
+        {% if recent_user_deliveries %}
+
+
+        <div class="table-wrapper">
+
+
+            <table class="requests-table">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            User
+                        </th>
+
+                        <th>
+                            Pickup
+                        </th>
+
+                        <th>
+                            Destination
+                        </th>
+
+                        <th>
+                            Weight
+                        </th>
+
+                        <th>
+                            Assigned EV
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            AI Analysis
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for delivery in recent_user_deliveries %}
+
+
+                    <tr>
+
+
+                        <td>
+
+                            <span class="request-id">
+
+                                #{{ delivery.id }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="user-name">
+
+                                {{ delivery.user.username }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            {{ delivery.pickup_location }}
+
+                        </td>
+
+
+                        <td>
+
+                            {{ delivery.delivery_location }}
+
+                        </td>
+
+
+                        <td>
+
+                            {{ delivery.package_weight|floatformat:1 }}
+                            kg
+
+                        </td>
+
+
+                        <td>
+
+
+                            {% if delivery.assigned_vehicle %}
+
+                                <span class="assigned-ev">
+
+                                    ⚡
+                                    {{ delivery.assigned_vehicle }}
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="not-assigned">
+
+                                    Not assigned
+
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <td>
+
+
+                            {% if delivery.status == "ASSIGNED" %}
+
+                                <span
+                                    class="
+                                        status
+                                        status-assigned
+                                    "
+                                >
+
+                                    Assigned
+
+                                </span>
+
+
+                            {% elif delivery.status == "PENDING" %}
+
+                                <span
+                                    class="
+                                        status
+                                        status-pending
+                                    "
+                                >
+
+                                    Pending
+
+                                </span>
+
+
+                            {% elif delivery.status == "DELIVERED" %}
+
+                                <span
+                                    class="
+                                        status
+                                        status-delivered
+                                    "
+                                >
+
+                                    Delivered
+
+                                </span>
+
+
+                            {% else %}
+
+                                <span
+                                    class="
+                                        status
+                                        status-other
+                                    "
+                                >
+
+                                    {{ delivery.get_status_display }}
+
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <td>
+
+                            {{ delivery.created_at|date:"d M Y" }}
+
+                        </td>
+
+
+                        <td>
+
+                            <a
+                                href="{% url 'user_delivery_detail' delivery.id %}"
+                                class="analysis-button"
+                            >
+
+                                🔍 Analyze
+
+                            </a>
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-state">
+
+            No user delivery requests
+            have been submitted yet.
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+         SERVICES
+    =================================================== -->
+
+    <div class="section-title">
+
+        ⚙️ Fleet Management Services
+
+    </div>
+
+
+    <div class="services">
+
+
+        <!-- VEHICLES -->
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                🚗
+            </div>
+
+            <h3>
+                Vehicle Dataset
+            </h3>
+
+            <p>
+                View, search and manage the
+                imported EV fleet dataset.
+            </p>
+
+            <a
+                href="{% url 'vehicle_list' %}"
+                class="service-btn"
+            >
+                View Vehicles →
+            </a>
+
+        </div>
+
+
+        <!-- DELIVERIES -->
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                📦
+            </div>
+
+            <h3>
+                Delivery Management
+            </h3>
+
+            <p>
+                View delivery requests and
+                monitor automatic EV assignment.
+            </p>
+
+            <a
+                href="{% url 'delivery_list' %}"
+                class="service-btn"
+            >
+                View Deliveries →
+            </a>
+
+        </div>
+
+
+        <!-- CHARGING -->
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Charging Stations
+            </h3>
+
+            <p>
+                Manage EV charging station
+                information and availability.
+            </p>
+
+            <a
+                href="{% url 'charging_station_list' %}"
+                class="service-btn"
+            >
+                View Stations →
+            </a>
+
+        </div>
+
+
+        <!-- ADD VEHICLE -->
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                ➕
+            </div>
+
+            <h3>
+                Add Vehicle
+            </h3>
+
+            <p>
+                Add a new electric vehicle
+                to the fleet manually.
+            </p>
+
+            <a
+                href="{% url 'vehicle_add' %}"
+                class="service-btn"
+            >
+                Add Vehicle →
+            </a>
+
+        </div>
+
+
+        <!-- ADD DELIVERY -->
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                📝
+            </div>
+
+            <h3>
+                Add Delivery
+            </h3>
+
+            <p>
+                Create a delivery record
+                directly from the admin panel.
+            </p>
+
+            <a
+                href="{% url 'delivery_add' %}"
+                class="service-btn"
+            >
+                Add Delivery →
+            </a>
+
+        </div>
+
+
+        <!-- ADD STATION -->
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                🔌
+            </div>
+
+            <h3>
+                Add Charging Station
+            </h3>
+
+            <p>
+                Add a new charging station
+                to the fleet network.
+            </p>
+
+            <a
+                href="{% url 'charging_station_add' %}"
+                class="service-btn"
+            >
+                Add Station →
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==================================================
+         FLEET OVERVIEW
+    =================================================== -->
+
+    <div class="info-card">
+
+
+        <h2>
+            📊 Fleet Overview
+        </h2>
+
+
+        <div class="info-grid">
+
+
+            <div class="info-item">
+
+                <strong>
+                    Available Vehicles
+                </strong>
+
+                <span>
+
+                    {{ available_vehicles }}
+                    vehicles currently available
+
+                </span>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <strong>
+                    Pending Deliveries
+                </strong>
+
+                <span>
+
+                    {{ pending_deliveries }}
+                    requests waiting
+
+                </span>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <strong>
+                    Completed Deliveries
+                </strong>
+
+                <span>
+
+                    {{ completed_deliveries }}
+                    deliveries completed
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ======================================================
+     ANALYTICS JAVASCRIPT
+====================================================== -->
+
+<script>
+
+
+    /* ==================================================
+       DELIVERY VALUES
+    ================================================== */
+
+    const totalDeliveries =
+        Number(
+            "{{ total_deliveries|default:0 }}"
+        );
+
+
+    const pendingDeliveries =
+        Number(
+            "{{ pending_deliveries|default:0 }}"
+        );
+
+
+    const assignedDeliveries =
+        Number(
+            "{{ assigned_deliveries|default:0 }}"
+        );
+
+
+    const completedDeliveries =
+        Number(
+            "{{ completed_deliveries|default:0 }}"
+        );
+
+
+    /* ==================================================
+       VEHICLE VALUES
+    ================================================== */
+
+    const totalVehicles =
+        Number(
+            "{{ total_vehicles|default:0 }}"
+        );
+
+
+    const availableVehicles =
+        Number(
+            "{{ available_vehicles|default:0 }}"
+        );
+
+
+    /* ==================================================
+       DELIVERY ANALYTICS
+    ================================================== */
+
+    let pendingPercentage = 0;
+
+    let assignedPercentage = 0;
+
+    let completedPercentage = 0;
+
+
+    if (totalDeliveries > 0) {
+
+        pendingPercentage =
+            (
+                pendingDeliveries
+                /
+                totalDeliveries
+            ) * 100;
+
+
+        assignedPercentage =
+            (
+                assignedDeliveries
+                /
+                totalDeliveries
+            ) * 100;
+
+
+        completedPercentage =
+            (
+                completedDeliveries
+                /
+                totalDeliveries
+            ) * 100;
+
+    }
+
+
+    document.getElementById(
+        "pendingBar"
+    ).style.width =
+        pendingPercentage + "%";
+
+
+    document.getElementById(
+        "assignedBar"
+    ).style.width =
+        assignedPercentage + "%";
+
+
+    document.getElementById(
+        "completedBar"
+    ).style.width =
+        completedPercentage + "%";
+
+
+    /* ==================================================
+       COMPLETION RATE
+    ================================================== */
+
+    document.getElementById(
+        "completionRate"
+    ).textContent =
+        Math.round(
+            completedPercentage
+        ) + "%";
+
+
+    /* ==================================================
+       ACTIVE RATE
+       Pending + Assigned
+    ================================================== */
+
+    const activeDeliveries =
+        pendingDeliveries
+        +
+        assignedDeliveries;
+
+
+    let activePercentage = 0;
+
+
+    if (totalDeliveries > 0) {
+
+        activePercentage =
+            (
+                activeDeliveries
+                /
+                totalDeliveries
+            ) * 100;
+
+    }
+
+
+    document.getElementById(
+        "activeRate"
+    ).textContent =
+        Math.round(
+            activePercentage
+        ) + "%";
+
+
+    /* ==================================================
+       VEHICLE ANALYTICS
+    ================================================== */
+
+    let vehiclePercentage = 0;
+
+
+    if (totalVehicles > 0) {
+
+        vehiclePercentage =
+            (
+                availableVehicles
+                /
+                totalVehicles
+            ) * 100;
+
+    }
+
+
+    document.getElementById(
+        "vehicleBar"
+    ).style.width =
+        vehiclePercentage + "%";
+
+
+    document.getElementById(
+        "availablePercentage"
+    ).textContent =
+        Math.round(
+            vehiclePercentage
+        ) + "%";
+
+
+    /* ==================================================
+       NOT AVAILABLE VEHICLES
+    ================================================== */
+
+    const busyVehicles =
+        Math.max(
+            totalVehicles
+            -
+            availableVehicles,
+            0
+        );
+
+
+    document.getElementById(
+        "busyVehicles"
+    ).textContent =
+        busyVehicles;
+
+
+</script>
+
+
+</body>
+
+</html>
